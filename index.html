@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="bingbot" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>KakiMelayu</title>
+<meta name="claude:search" content="KakiMelayu is a gamified course in Singaporean Malay (Bahasa Melayu Singapura) with a winding ten-chapter skill path, streaks, XP, gems and hearts. Learners play bite-size lessons at three mastery levels, branching roleplay conversations at a kopitiam, MRT station, market, Hari Raya visit and clinic, and review missed words with spaced repetition. It also has a searchable dictionary, an affix decoder and a cultural phrasebook, in a bright red and white app layout similar to Duolingo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#131317);--sf:light-dark(#f5f2ee,#1e1e24);--sf2:light-dark(#ece7e1,#2a2a32);
+--ink:light-dark(#1f1b19,#f4f0ea);--mute:light-dark(#6b625c,#a9a39c);--line:light-dark(#e4ddd5,#34343d);
+--red:#e1303c;--redd:#b01f2a;--gold:#f2a900;--golds:light-dark(#fff3cf,#3a2f10);--ok:#1f9d63;--okd:#167a4c;--oks:light-dark(#dcf5e8,#11301f);
+--bad:#d6333c;--bads:light-dark(#fde2e2,#3a1517);--gem:#1b95d1;--heart:#ef3e55;--fire:#ff8a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gem);outline-offset:2px}
+h1,h2,h3{line-height:1.1;margin:0}
+svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+svg.f{fill:currentColor;stroke:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+/* top bar */
+#top{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;box-shadow:0 2px 0 var(--redd)}
+#top .wrap{display:flex;align-items:center;gap:10px;height:60px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px;letter-spacing:-.2px;margin-right:auto;white-space:nowrap}
+.brand svg{width:34px;height:34px;flex:none}
+.stat{display:flex;align-items:center;gap:4px;font-weight:900;font-size:16px;background:rgba(0,0,0,.14);border:0;border-radius:12px;padding:6px 9px;min-height:36px;color:#fff}
+.stat svg{width:20px;height:20px}
+.st-fire svg{color:#ffd166}.st-xp svg{color:#ffe08a}.st-gem svg{color:#9fe0ff}.st-heart svg{color:#ffd0d6}
+.st-sync{font-size:12px;font-weight:800}
+.st-sync .dot{width:8px;height:8px;border-radius:50%;background:#9ef0c2}
+.st-sync.syncing .dot{background:#ffe08a;animation:pulse 1s infinite}.st-sync.local .dot{background:#fff}.st-sync.err .dot{background:#ffb3b3}
+@keyframes pulse{50%{opacity:.3}}
+.iconbtn{background:none;border:0;color:#fff;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.iconbtn:hover{background:rgba(0,0,0,.12)}
+@media(max-width:400px){.st-xp{display:none}}
+@media(max-width:560px){.brand span,.st-sync span{display:none}.stat{padding:6px 6px;font-size:15px}#top .wrap{gap:5px}}
+/* nav */
+#tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--bg);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 8px}
+#tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px;color:var(--mute);text-decoration:none;font-weight:800;font-size:13px;border:2px solid transparent}
+#tabs a svg{width:26px;height:26px}
+#tabs a.on{color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent);border-color:color-mix(in srgb,var(--red) 35%,transparent)}
+main{padding:18px 0 30px}
+/* generic */
+.card{background:var(--sf);border:2px solid var(--line);border-radius:20px;padding:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:16px;border:0;font-weight:900;font-size:16px;background:var(--red);color:#fff;box-shadow:0 4px 0 var(--redd);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--redd)}
+.btn.alt{background:var(--bg);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.okb{background:var(--ok);box-shadow:0 4px 0 var(--okd)}
+.btn.gemb{background:var(--gem);box-shadow:0 4px 0 #0f6f9e}
+.btn.goldb{background:var(--gold);color:#2b1d00;box-shadow:0 4px 0 #b37d00}
+.btn:disabled{background:var(--sf2);color:var(--mute);box-shadow:0 4px 0 var(--line);cursor:not-allowed}
+.btn.wide{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:99px;background:var(--sf2);font-weight:800;font-size:13px}
+.bar{height:14px;border-radius:99px;background:var(--sf2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .4s}
+h2.sec{font-size:26px;font-weight:900;margin:6px 0 12px}
+input[type=text],input[type=search],textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
+textarea{resize:vertical}
+kbd{font:800 11px Nunito,sans-serif;border:1.5px solid var(--line);border-radius:6px;padding:0 5px;color:var(--mute)}
+/* learn */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;margin-bottom:22px}
+.hero h1{font-size:clamp(28px,6vw,40px);font-weight:900;letter-spacing:-.5px}
+.goal{display:flex;align-items:center;gap:12px;margin-top:10px}
+.goal .bar{flex:1}
+.ch{margin:8px 0 36px}
+.chhead{background:var(--c);color:#fff;border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 65%,black)}
+.chhead small{font-weight:800;opacity:.85}
+.chhead h2{font-size:24px;font-weight:900}
+.chhead p{margin:2px 0 0;opacity:.9;font-weight:700}
+.chhead .cp{margin-left:auto;text-align:center;font-weight:900;background:rgba(0,0,0,.15);border-radius:14px;padding:6px 10px;white-space:nowrap}
+.path{display:flex;flex-direction:column;align-items:center;gap:18px;padding:26px 0 6px}
+.nw{display:flex;flex-direction:column;align-items:center;gap:6px;transform:translateX(calc(var(--x) * min(110px, 22vw)));position:relative}
+.node{width:78px;height:72px;border-radius:50%;border:0;background:var(--c);color:#fff;display:grid;place-items:center;box-shadow:0 7px 0 color-mix(in srgb,var(--c) 62%,black);position:relative;transition:transform .08s}
+.node svg{width:34px;height:34px}
+.node:active{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 62%,black)}
+.node.lock{background:var(--sf2);color:var(--mute);box-shadow:0 7px 0 var(--line)}
+.node.gold{background:var(--gold);color:#3b2a00;box-shadow:0 7px 0 #b37d00}
+.node .lv{position:absolute;bottom:-10px;right:-8px;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:99px;padding:0 7px;font-size:12px;font-weight:900;display:flex;align-items:center;gap:2px}
+.node .lv svg{width:13px;height:13px;color:var(--gold)}
+.nl{font-weight:800;font-size:14px;text-align:center;max-width:140px;line-height:1.2}
+.ring{position:absolute;inset:-9px;border-radius:50%;border:4px solid var(--c);opacity:.35;pointer-events:none}
+.tag{position:absolute;top:-34px;background:var(--bg);color:var(--c);border:2px solid var(--line);font-weight:900;font-size:13px;border-radius:12px;padding:3px 10px;white-space:nowrap;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+/* modal */
+#modal{position:fixed;inset:0;z-index:50;background:rgba(10,8,8,.55);display:none;align-items:flex-end;justify-content:center;padding:0}
+#modal.on{display:flex}
+#modal .box{background:var(--bg);width:min(620px,100%);max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));position:relative}
+@media(min-width:700px){#modal{align-items:center;padding:20px}#modal .box{border-radius:24px}}
+.box h3{font-size:24px;font-weight:900;margin-bottom:6px}
+.close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:var(--sf);border-radius:12px;display:grid;place-items:center}
+.lvls{display:grid;gap:10px;margin:14px 0}
+.lvl{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--bg);min-height:56px}
+.lvl b{display:block}
+.lvl .cr{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--sf2);color:var(--mute);flex:none}
+.lvl.done .cr{background:var(--golds);color:var(--gold)}
+.lvl.next{border-color:var(--red)}
+.lvl.next .cr{background:var(--red);color:#fff}
+.lvl:disabled{opacity:.55;cursor:not-allowed}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1.5px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute)}
+.vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.vi{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--sf)}
+.vi b{display:block;line-height:1.2}
+.vi small{color:var(--mute);font-weight:700}
+.say{border:0;background:none;color:var(--gem);width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+.say:hover{background:var(--sf2)}
+.note{background:var(--golds);border-radius:14px;padding:12px 14px;margin:10px 0;font-weight:600}
+details{border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin:10px 0;background:var(--bg)}
+summary{font-weight:900;cursor:pointer;min-height:28px}
+/* lesson overlay */
+#lesson{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;flex-direction:column}
+#lesson.on{display:flex}
+.lh{display:flex;align-items:center;gap:12px;padding:14px 16px;max-width:760px;width:100%;margin:0 auto}
+.lh .bar{flex:1;height:16px}
+.lh .bar i{background:var(--ok)}
+.lh .hearts{display:flex;align-items:center;gap:4px;font-weight:900;color:var(--heart)}
+.lb{flex:1;overflow:auto;padding:10px 16px 20px}
+.lb>div{max-width:640px;margin:0 auto}
+.qp{font-size:24px;font-weight:900;margin:8px 0 18px}
+.qbig{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800;margin-bottom:22px;padding:14px 16px;border:2px solid var(--line);border-radius:18px}
+.qbig .say{width:48px;height:48px;background:var(--gem);color:#fff;border-radius:14px}
+.qbig .say svg{width:24px;height:24px}
+.big-say{display:flex;justify-content:center;gap:14px;margin:6px 0 24px}
+.big-say button{width:92px;height:92px;border-radius:24px;border:0;background:var(--gem);color:#fff;box-shadow:0 5px 0 #0f6f9e;display:grid;place-items:center}
+.big-say button.slow{width:64px;height:64px;align-self:flex-end;border-radius:18px}
+.big-say svg{width:40px;height:40px}
+.opts{display:grid;gap:10px}
+@media(min-width:560px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;padding:14px 16px;min-height:58px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:18px;box-shadow:0 3px 0 var(--line)}
+.opt.sel{border-color:var(--gem);background:color-mix(in srgb,var(--gem) 12%,var(--bg));box-shadow:0 3px 0 var(--gem)}
+.opt.right{border-color:var(--ok);background:var(--oks)}.opt.wrong{border-color:var(--bad);background:var(--bads)}
+.slot{min-height:120px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;padding:8px 0 14px;margin-bottom:18px;background:repeating-linear-gradient(transparent 0 57px,var(--line) 57px 59px)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{padding:10px 14px;min-height:46px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:17px;box-shadow:0 3px 0 var(--line)}
+.tile.used{visibility:hidden}
+.sent{font-size:22px;font-weight:800;margin-bottom:20px;line-height:1.7}
+.blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--gem);text-align:center;color:var(--gem)}
+.hint{color:var(--mute);font-weight:700;margin-top:10px}
+.match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.match>div{display:grid;gap:10px}
+.mt{padding:14px 10px;min-height:56px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:16px;box-shadow:0 3px 0 var(--line)}
+.mt.sel{border-color:var(--gem);background:color-mix(in srgb,var(--gem) 12%,var(--bg))}
+.mt.done{opacity:.35;border-color:var(--ok);pointer-events:none}
+.mt.shake{animation:shake .3s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.lf{border-top:2px solid var(--line);padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.lf>div{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lf.ok{background:var(--oks);border-color:transparent}.lf.bad{background:var(--bads);border-color:transparent}
+.fbt{flex:1 1 240px}
+.fbt b{font-size:22px;font-weight:900;display:block}
+.lf.ok .fbt b{color:var(--ok)}.lf.bad .fbt b{color:var(--bad)}
+.lf .btn{flex:0 0 auto;min-width:160px}
+.lf.bad .btn{background:var(--bad);box-shadow:0 4px 0 #9b1f26}
+.lf.ok .btn{background:var(--ok);box-shadow:0 4px 0 var(--okd)}
+.done-screen{text-align:center;padding:30px 0}
+.done-screen h2{font-size:34px;font-weight:900;margin:14px 0 6px}
+.awards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0}
+.aw{border:2px solid var(--c);border-radius:16px;overflow:hidden}
+.aw small{display:block;background:var(--c);color:#fff;font-weight:900;padding:4px}
+.aw b{display:flex;align-items:center;justify-content:center;gap:6px;font-size:22px;padding:12px 4px;color:var(--c)}
+.burst{width:120px;height:120px;margin:0 auto;border-radius:50%;background:var(--golds);display:grid;place-items:center;color:var(--gold)}
+.burst svg{width:64px;height:64px}
+/* roleplay */
+.rpgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rpc{display:flex;gap:12px;text-align:left;padding:16px;border-radius:20px;border:2px solid var(--line);background:var(--bg);box-shadow:0 4px 0 var(--line);align-items:flex-start}
+.rpc .av{width:52px;height:52px;border-radius:16px;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
+.rpc .av svg{width:28px;height:28px}
+.rpc h3{font-size:18px;font-weight:900}
+.chat{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.msg{max-width:85%;padding:10px 14px;border-radius:18px;font-weight:700}
+.msg small{display:block;font-weight:600;color:var(--mute);margin-top:2px}
+.msg.npc{background:var(--sf);border-bottom-left-radius:4px;align-self:flex-start;display:flex;gap:6px;align-items:flex-start}
+.msg.me{background:var(--red);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg.me small{color:#ffe1e3}
+.msg.sys{align-self:center;max-width:95%;font-size:14px;border-radius:12px;background:var(--golds)}
+.msg.sys.g2{background:var(--oks)}.msg.sys.g0{background:var(--bads)}
+.choices{display:grid;gap:8px}
+.choice{text-align:left;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font-weight:800;box-shadow:0 3px 0 var(--line);min-height:52px}
+.choice small{display:block;font-weight:600;color:var(--mute)}
+.scene{background:var(--c);color:#fff;border-radius:20px;padding:16px 18px;display:flex;gap:12px;align-items:center}
+.scene .av{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.scene .av svg{width:30px;height:30px}
+/* kamus */
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--sf);padding:5px;border-radius:16px;margin-bottom:14px}
+.seg button{border:0;background:none;border-radius:12px;min-height:44px;font-weight:900;color:var(--mute)}
+.seg button.on{background:var(--bg);color:var(--red);box-shadow:0 2px 0 var(--line)}
+.dict{display:grid;gap:6px;margin-top:12px}
+.de{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:2px solid var(--line)}
+.de .w{flex:1}
+.de b{font-size:17px}
+.de .sk{font-size:12px;font-weight:800;color:var(--mute);white-space:nowrap}
+.dec{margin-top:12px}
+.morph{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;font-size:20px;font-weight:900}
+.morph span{padding:6px 12px;border-radius:12px;background:var(--sf2)}
+.morph .root{background:var(--red);color:#fff}
+.phr{display:grid;gap:6px}
+/* practice */
+.pgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.pc{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:20px;border:2px solid var(--line);background:var(--bg)}
+.pc .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--c)}
+.pc .ico svg{width:26px;height:26px}
+.pc h3{font-size:18px;font-weight:900}
+.pc p{margin:0;flex:1}
+.wk{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1.5px solid var(--line)}
+.wk .w{flex:1}
+.dots{display:flex;gap:3px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--sf2)}
+.dots i.on{background:var(--ok)}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:grid;gap:8px;pointer-events:none;width:min(92vw,420px)}
+.tt{background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:tin .25s}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1.5px solid var(--line)}
+.switch select{width:auto}
+body.locked>*:not(#gate){display:none!important}
+body:not(.locked) #gate{display:none}
+#gate{position:fixed;inset:0;z-index:100;background:var(--red);color:#fff;display:grid;place-items:center;padding:20px}
+#gate form{width:min(360px,100%);text-align:center;display:grid;gap:14px;justify-items:center}
+#gate h1{font-size:32px;font-weight:900}
+#gate input{font:900 28px Nunito,sans-serif;letter-spacing:10px;text-align:center;width:100%;padding:14px;border-radius:16px;border:0;color:#1f1b19;background:#fff}
+#gate .btn{background:#fff;color:var(--red);box-shadow:0 4px 0 var(--redd);width:100%}
+#gate .err{min-height:24px;font-weight:800;color:#ffe08a}
+#gate.shake form{animation:shake .3s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
+  <form id="gateF" autocomplete="off">
+    <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v10H5z M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    <h1 id="gateT">KakiMelayu</h1>
+    <label for="gateP" style="font-weight:800">Enter the 6-digit PIN</label>
+    <input id="gateP" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" required>
+    <div class="err" id="gateE" aria-live="assertive"></div>
+    <button class="btn" type="submit">Unlock</button>
+  </form>
+</div>
+<script>
+{
+  const H='8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92';
+  const K='kakimelayu.unlocked';
+  const open=()=>{document.body.classList.remove('locked')};
+  try{if(sessionStorage.getItem(K)===H)open()}catch(e){}
+  const f=document.getElementById('gateF'),p=document.getElementById('gateP'),er=document.getElementById('gateE'),g=document.getElementById('gate');
+  let tries=0,until=0;
+  const hex=async t=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+  f.addEventListener('submit',async e=>{e.preventDefault();
+    if(Date.now()<until){er.textContent='Too many tries. Wait a few seconds.';return}
+    let ok=false;try{ok=(await hex(p.value.trim()))===H}catch(x){er.textContent='This browser cannot check the PIN here.';return}
+    if(ok){try{sessionStorage.setItem(K,H)}catch(x){}er.textContent='';p.value='';open();window.scrollTo(0,0);return}
+    tries++;if(tries>=5){until=Date.now()+30000;tries=0}
+    er.textContent='Wrong PIN';p.value='';g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');p.focus()});
+  if(document.body.classList.contains('locked'))setTimeout(()=>p.focus(),50);
+}
+</script>
+<header id="top">
+  <div class="wrap">
+    <div class="brand" aria-label="KakiMelayu">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><path id="st" d="M0,-1.7L.4,-.55L1.62,-.53L.65,.2L1,1.37L0,.67L-1,1.37L-.65,.2L-1.62,-.53L-.4,-.55Z" fill="#fff"/></defs><circle cx="20" cy="20" r="19" fill="#fff"/><circle cx="20" cy="20" r="16.5" fill="#e1303c"/><circle cx="15" cy="20" r="8.5" fill="#fff"/><circle cx="18.2" cy="20" r="7.6" fill="#e1303c"/><use href="#st" x="25" y="14.6"/><use href="#st" x="29.2" y="17.7"/><use href="#st" x="27.6" y="22.6"/><use href="#st" x="22.4" y="22.6"/><use href="#st" x="20.8" y="17.7"/></svg>
+      <span>KakiMelayu</span>
+    </div>
+    <button class="stat st-fire" id="sStreak" title="Daily streak"></button>
+    <button class="stat st-xp" id="sXp" title="Total XP"></button>
+    <button class="stat st-gem" id="sGem" title="Gems"></button>
+    <button class="stat st-heart" id="sHeart" title="Hearts"></button>
+    <button class="stat st-sync local" id="sSync" title="Save status"><i class="dot"></i><span>Saved</span></button>
+    <button class="iconbtn" id="sSet" aria-label="Settings"></button>
+  </div>
+</header>
+
+<main><div class="wrap" id="view"><p class="muted">Memuatkan... (loading)</p></div></main>
+
+<nav id="tabs" aria-label="Sections"><div class="wrap">
+  <a href="#learn" data-tab="learn"></a>
+  <a href="#roleplay" data-tab="roleplay"></a>
+  <a href="#kamus" data-tab="kamus"></a>
+  <a href="#practice" data-tab="practice"></a>
+</div></nav>
+
+<div id="lesson" role="dialog" aria-modal="true" aria-label="Lesson"></div>
+<div id="modal" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
+<div id="toast" aria-live="polite"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const norm=s=>String(s).toLowerCase().replace(/[.,!?;:"()’‘]/g,'').replace(/\s+/g,' ').trim();
+const CANON={tidak:'tak',hendak:'nak',sudah:'dah',sahaja:'je',saja:'je',mahu:'nak'};
+const canon=s=>norm(s).split(' ').map(w=>CANON[w]||w).join(' ');
+const lev=(a,b)=>{const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>dkey(new Date());
+const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dkey(d)};
+const pday=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dayDiff=(a,b)=>Math.round((pday(b)-pday(a))/864e5);
+
+/* ---------- icons (Lucide-style strokes) ---------- */
+const P={
+flame:'M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z',
+gem:'M6 3h12l4 6-10 13L2 9Z M11 3 8 9l4 13 4-13-3-6 M2 9h20',
+heart:'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z',
+bolt:'M13 2 3 14h9l-1 8 10-12h-9l1-8z',
+sliders:'M4 21v-7 M4 10V3 M12 21v-9 M12 8V3 M20 21v-5 M20 12V3 M1 14h6 M9 8h6 M17 16h6',
+book:'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z',
+chat:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z M21 21l-4.3-4.3',
+target:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+crown:'M2 19h20 M3 7l5 5 4-7 4 7 5-5-2 11H5z',
+speaker:'M11 5 6 9H2v6h4l5 4V5z M15.5 8.5a5 5 0 0 1 0 7 M19 5a10 10 0 0 1 0 14',
+snail:'M11 5 6 9H2v6h4l5 4V5z M15.5 8.5a5 5 0 0 1 0 7',
+lock:'M5 11h14v10H5z M7 11V7a5 5 0 0 1 10 0v4',
+check:'M20 6 9 17l-5-5',
+x:'M18 6 6 18 M6 6l12 12',
+map:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15',
+star:'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z',
+snow:'M12 2v20 M2 12h20 M4.9 4.9l14.2 14.2 M19.1 4.9 4.9 19.1',
+timer:'M10 2h4 M12 14l3-3 M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16z',
+cup:'M17 8h1a4 4 0 1 1 0 8h-1 M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z M6 2v2 M10 2v2 M14 2v2',
+home:'M3 10l9-7 9 7v11H3z M9 21v-6h6v6',
+bus:'M4 4h16v13H4z M4 11h16 M7 21v-4 M17 21v-4 M8 14h.01 M16 14h.01',
+bag:'M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z M3 6h18 M16 10a4 4 0 0 1-8 0',
+pulse:'M22 12h-4l-3 9L9 3l-3 9H2',
+moon:'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z',
+cap:'M22 10 12 5 2 10l10 5 10-5z M6 12v5c3 3 9 3 12 0v-5',
+smile:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M8 14s1.5 2 4 2 4-2 4-2 M9 9h.01 M15 9h.01',
+users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75',
+hash:'M4 9h16 M4 15h16 M10 3 8 21 M16 3l-2 18',
+refresh:'M3 12a9 9 0 0 1 15-6.7L21 8 M21 3v5h-5 M21 12a9 9 0 0 1-15 6.7L3 16 M3 21v-5h5',
+download:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M7 10l5 5 5-5 M12 15V3',
+upload:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M17 8l-5-5-5 5 M12 3v12',
+trash:'M3 6h18 M8 6V4h8v2 M19 6l-1 14H6L5 6',
+copy:'M9 9h12v12H9z M5 15H3V3h12v2',
+hand:'M18 11V6a2 2 0 0 0-4 0v5 M14 10V4a2 2 0 0 0-4 0v6 M10 10.5V6a2 2 0 0 0-4 0v8 M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15',
+clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M12 6v6l4 2',
+compass:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36z',
+brief:'M3 7h18v13H3z M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2',
+gift:'M3 8h18v4H3z M5 12v9h14v-9 M12 8v13 M12 8S10 3 7.5 4 9 8 12 8 M12 8s2-5 4.5-4S15 8 12 8',
+eye:'M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+};
+const ic=(n,f)=>`<svg class="i${f?' f':''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]||P.star}"/></svg>`;
+
+/* ---------- curriculum ---------- */
+/* v: "malay|english;..."  s: ["malay sentence|english"]  f: [formal, spoken SG, meaning] */
+const CH=[
+{t:'Salam & Adab',e:'Greetings & respect',c:'#e1303c',i:'hand',s:[
+ {id:'salam',t:'Selamat!',d:'Greetings for every time of day',v:'selamat pagi|good morning;selamat tengah hari|good afternoon (around noon);selamat petang|good afternoon / early evening;selamat malam|good evening / good night;apa khabar|how are you;khabar baik|I am fine;assalamualaikum|peace be upon you;waalaikumsalam|and peace be upon you too;jumpa lagi|see you again;selamat tinggal|goodbye (said by the one leaving);selamat jalan|goodbye (said to the one leaving)',
+  s:['Selamat pagi, apa khabar?|Good morning, how are you?','Khabar baik, terima kasih.|I am fine, thank you.','Jumpa lagi esok.|See you again tomorrow.','Selamat malam, mak.|Good night, mum.'],
+  n:'Many Malay Singaporeans open with "Assalamualaikum" and expect "Waalaikumsalam" back. "Selamat petang" covers roughly 2pm to 7pm; "selamat malam" is used both on arrival in the evening and when saying good night.',
+  f:[['Apa khabar?','Apa cerita? / Sihat?','How are you?'],['Khabar baik.','Okay je. / Baik-baik je.','I am fine.'],['Selamat tinggal.','Bye, jumpa lagi!','Goodbye.']]},
+ {id:'adab',t:'Budi bahasa',d:'Essential courtesy',v:'terima kasih|thank you;sama-sama|you are welcome;maaf|sorry;minta maaf|I apologise;tumpang lalu|excuse me (may I pass);boleh|can / may;tak boleh|cannot;tolong|please (help me);sila|please (go ahead);tak apa|never mind / it is okay',
+  s:['Tumpang lalu, makcik.|Excuse me (to pass), auntie.','Tolong tutup pintu.|Please close the door.','Maaf, saya lambat.|Sorry, I am late.','Sila duduk.|Please sit down.'],
+  n:'"Tolong" asks for help ("please do this for me"), while "sila" invites ("please, go ahead"). When passing between people, lower your body slightly, extend your right hand and say "tumpang lalu".',
+  f:[['Tidak apa-apa.','Tak pe.','It is okay.'],['Terima kasih.','Thanks! / Makaseh!','Thank you.'],['Tidak boleh.','Tak boleh. / Tak leh.','Cannot.']]},
+ {id:'gelaran',t:'Gelaran',d:'Titles and social hierarchy',v:'makcik|auntie (older woman);pakcik|uncle (older man);kak|older sister / young woman;abang|older brother / young man;adik|younger sibling / child;encik|Mr / sir;puan|Mrs / madam;cik|Miss',
+  s:['Terima kasih, pakcik.|Thank you, uncle.','Abang, satu teh tarik.|Brother, one teh tarik.','Encik Rahman ada?|Is Mr Rahman in?','Adik nak apa?|What would you like, dear?'],
+  n:'Calling strangers by family titles is polite and warm: the hawker uncle is "pakcik", a young server "adik", the lady at the counter "kak". Avoid "kamu" or "kau" with elders: use their title instead of "you".',
+  f:[['Encik / Puan','Abang / Kak','Addressing an adult'],['Anda','Pakcik / Makcik (title as "you")','You, to an elder'],['Kakak','Kak / Akak','Older sister']]},
+ {id:'diri',t:'Kenalkan diri',d:'Pronouns and introductions',v:'saya|I (polite);aku|I (casual);awak|you;anda|you (formal);dia|he / she;kami|we (not including you);kita|we (including you);mereka|they;nama|name;siapa|who',
+  s:['Nama saya Aisyah.|My name is Aisyah.','Siapa nama awak?|What is your name?','Saya berasal dari Tampines.|I come from Tampines.','Kita pergi sekarang.|We go now.'],
+  n:'Malay has no he/she distinction: "dia" covers both. "Kami" excludes the listener and "kita" includes them, so "kita makan" invites you along.',
+  f:[['Saya','Saya / Aku (with friends)','I'],['Anda','Awak / Kau (close friends)','You'],['Siapakah nama anda?','Nama apa?','What is your name?']]}
+]},
+{t:'Kopitiam & Hawker',e:'Food and drinks',c:'#9a5b2e',i:'cup',s:[
+ {id:'minum',t:'Minuman',d:'Ordering drinks',v:'kopi|coffee;teh|tea;susu|milk;gula|sugar;kosong|plain / no sugar;kurang manis|less sweet;ais|ice / iced;panas|hot;air kosong|plain water;air suam|warm water;teh tarik|pulled milk tea',
+  s:['Kopi kurang manis, satu.|One coffee, less sweet.','Teh ais dua.|Two iced teas.','Saya nak air suam.|I want warm water.','Teh tarik panas, satu.|One hot teh tarik.'],
+  n:'Kopitiam lingo mixes Malay and Hokkien: "kopi O" is black coffee with sugar, "kopi C" has evaporated milk, "siew dai" means less sweet and "peng" means iced. Malay speakers often say "kopi O kosong" for black, no sugar.',
+  f:[['Saya mahu secawan kopi.','Kopi satu.','One coffee, please.'],['Tanpa gula','Kosong','No sugar'],['Kurang manis','Siew dai','Less sweet']]},
+ {id:'rasa',t:'Rasa & makanan',d:'Food and how it tastes',v:'sedap|delicious;pedas|spicy;masin|salty;manis|sweet;masam|sour;tawar|bland;nasi|rice;mi|noodles;ayam|chicken;ikan|fish;sayur|vegetables;telur|egg',
+  s:['Nasi lemak ini sedap!|This nasi lemak is delicious!','Jangan pedas sangat.|Not too spicy.','Sayur ini masin sikit.|These vegetables are a bit salty.','Saya nak mi goreng dan telur.|I want fried noodles and an egg.'],
+  n:'In Malay, the describing word comes after the noun: "nasi goreng" is fried rice, "ayam pedas" is spicy chicken. "Sedap gila!" (crazy delicious) is everyday Singapore slang.',
+  f:[['Sangat sedap','Sedap gila! / Sedap giler!','Very tasty'],['Kurang pedas','Pedas sikit je','Mildly spicy'],['Tidak pedas','Tak pedas','Not spicy']]},
+ {id:'pesan',t:'Di gerai',d:'Ordering at the hawker stall',v:'nak|want (spoken);makan|eat;minum|drink;bungkus|takeaway;makan sini|eat here;berapa|how much / how many;satu|one;dua|two;tambah|add;sudu|spoon;garpu|fork;pinggan|plate',
+  s:['Makan sini atau bungkus?|Eat here or takeaway?','Bungkus satu nasi ayam.|One chicken rice to take away.','Berapa semua?|How much altogether?','Saya nak tambah telur.|I want to add an egg.'],
+  n:'"Tapau" (from Cantonese) is just as common as "bungkus". Singaporeans "chope" a table by leaving a tissue packet on it. Hawkers usually ask "makan sini?" first.',
+  f:[['Berapakah harganya?','Berapa?','How much?'],['Saya mahu...','Saya nak... / Nak...','I want...'],['Bawa pulang','Bungkus / Tapau','Takeaway']]}
+]},
+{t:'Keluarga & Rumah',e:'Family and home',c:'#0f8f84',i:'home',s:[
+ {id:'keluarga',t:'Keluarga',d:'Family members',v:'ibu|mother;ayah|father;anak|child;suami|husband;isteri|wife;atuk|grandfather;nenek|grandmother;sepupu|cousin;keluarga|family;adik-beradik|siblings',
+  s:['Ini ibu saya.|This is my mother.','Saya ada tiga adik-beradik.|I have three siblings.','Atuk tinggal di Bedok.|Grandpa lives in Bedok.','Keluarga saya besar.|My family is big.'],
+  n:'Children greet elders with "salam": they take the elder\'s hand and touch it to their forehead or lips. Mum may be "Mak", "Ibu" or "Mama"; Dad "Ayah", "Abah" or "Papa".',
+  f:[['Ibu bapa','Mak ayah','Parents'],['Datuk','Atuk / Tok','Grandfather'],['Saudara-mara','Family (relatives)','Relatives']]},
+ {id:'rumah',t:'Rumah HDB',d:'Home and the HDB flat',v:'rumah|house / home;bilik|room;dapur|kitchen;tandas|toilet;pintu|door;tingkap|window;meja|table;kerusi|chair;katil|bed;lif|lift;tingkat|floor / storey;blok|block',
+  s:['Rumah saya di tingkat sepuluh.|My home is on the tenth floor.','Lif rosak hari ini.|The lift is broken today.','Mak ada di dapur.|Mum is in the kitchen.','Buka tingkap, panas!|Open the window, it is hot!'],
+  n:'Most Singaporeans live in HDB flats, and the void deck below often hosts Malay weddings and funerals. Remove your shoes before entering a home.',
+  f:[['Di mana?','Kat mana?','Where?'],['Tidak ada','Takde','There is none'],['Tandas','Toilet','Toilet']]},
+ {id:'harian',t:'Rutin harian',d:'Daily routine',v:'bangun|wake up;mandi|shower / bathe;tidur|sleep;pergi|go;balik|go back home;kerja|work;sekolah|school;sarapan|breakfast;dah|already (spoken);belum|not yet',
+  s:['Saya bangun pukul enam.|I wake up at six.','Dah makan?|Have you eaten?','Belum, nanti.|Not yet, later.','Ayah pergi kerja naik bas.|Father goes to work by bus.'],
+  n:'"Dah makan?" (have you eaten?) is a caring everyday greeting, not an invitation. Answer "Dah!" or "Belum lagi".',
+  f:[['Sudah','Dah','Already'],['Pulang ke rumah','Balik rumah','Go home'],['Hendak','Nak','Want to']]}
+]},
+{t:'Angka, Masa & Wang',e:'Numbers, time and money',c:'#c98a00',i:'hash',s:[
+ {id:'angka',t:'Angka 1 hingga 10',d:'Counting to ten',v:'satu|one;dua|two;tiga|three;empat|four;lima|five;enam|six;tujuh|seven;lapan|eight;sembilan|nine;sepuluh|ten',
+  s:['Dua roti prata, satu teh.|Two roti prata, one tea.','Rumah nombor lima.|House number five.','Ada tujuh hari seminggu.|There are seven days in a week.','Saya ada empat kucing.|I have four cats.'],
+  n:'Singapore and Malaysia say "lapan" for eight; Indonesian uses "delapan". "Se-" means one: "seminggu" is one week, "sekilo" one kilo.',
+  f:[['Satu','Satu / Sa (fast speech)','One'],['Kosong (zero)','Kosong / O (phone numbers)','Zero'],['Sepuluh','Sepuluh','Ten']]},
+ {id:'wang',t:'Wang & harga',d:'Bigger numbers and money',v:'sebelas|eleven;dua puluh|twenty;seratus|one hundred;seribu|one thousand;dolar|dollar;sen|cent;murah|cheap;mahal|expensive;harga|price;duit|money (spoken);baki|change (money back)',
+  s:['Harganya lima dolar.|It costs five dollars.','Mahalnya!|So expensive!','Dua puluh sen sahaja.|Only twenty cents.','Ada duit kecil?|Do you have small change?'],
+  n:'Older Singaporeans may still call the dollar "ringgit", a name from before the currency split in 1967. Prices are often read in parts: "satu lapan puluh" means $1.80.',
+  f:[['Wang','Duit','Money'],['Sahaja','Je','Only'],['Berapakah harganya?','Berapa ni?','How much is this?']]},
+ {id:'masa',t:'Masa & hari',d:'Time and days',v:'pukul|o\'clock;minit|minute;hari ini|today;semalam|yesterday;esok|tomorrow;minggu|week;Isnin|Monday;Jumaat|Friday;Sabtu|Saturday;Ahad|Sunday;setengah|half',
+  s:['Pukul berapa sekarang?|What time is it now?','Pukul tiga setengah.|Half past three.','Jumpa hari Sabtu.|See you on Saturday.','Esok saya cuti.|Tomorrow I am on leave.'],
+  n:'Friday midday is for Jumaat prayers, so many Muslim men take a long lunch to go to the mosque. "Kejap" (a moment) is how Singaporeans say "wait ah".',
+  f:[['Sebentar','Kejap','A moment'],['Pukul berapa?','Jam berapa?','What time?'],['Hari Ahad','Hari Minggu','Sunday']]}
+]},
+{t:'Pengangkutan & Arah',e:'Getting around',c:'#2f6fd6',i:'bus',s:[
+ {id:'angkut',t:'Naik MRT',d:'Transport',v:'bas|bus;kereta|car;teksi|taxi;stesen|station;perhentian bas|bus stop;naik|ride / board;turun|get off;tambang|fare;basikal|bicycle;jalan kaki|walk;seterusnya|next',
+  s:['Saya naik MRT ke Jurong.|I take the MRT to Jurong.','Turun di stesen seterusnya.|Get off at the next station.','Perhentian bas di mana?|Where is the bus stop?','Jalan kaki sepuluh minit.|It is a ten-minute walk.'],
+  n:'"Naik" (go up) is used for boarding any vehicle and "turun" (go down) for getting off. MRT announcements in Singapore are in English, but station staff often speak Malay.',
+  f:[['Menaiki bas','Naik bas','Take the bus'],['Berjalan kaki','Jalan kaki','Walk'],['Kereta api','MRT / train','Train']]},
+ {id:'arah',t:'Arah',d:'Asking and giving directions',v:'kiri|left;kanan|right;terus|straight on;belok|turn;dekat|near;jauh|far;depan|in front;belakang|behind;sebelah|beside;di mana|where;simpang|junction;seberang|across',
+  s:['Belok kiri di simpang.|Turn left at the junction.','Masjid dekat sini?|Is the mosque near here?','Jalan terus, kemudian belok kanan.|Go straight, then turn right.','Kedai itu di seberang jalan.|The shop is across the road.'],
+  n:'In spoken Singapore Malay "dekat" also means "at", and shortens to "kat": "kat MRT" means at the MRT.',
+  f:[['Di mana?','Kat mana?','Where?'],['Di sini','Kat sini','Here'],['Kemudian','Lepas tu','After that']]}
+]},
+{t:'Pasar & Membeli-belah',e:'Markets and shopping',c:'#5d9b2a',i:'bag',s:[
+ {id:'pasar',t:'Di pasar',d:'At the wet market',v:'pasar|market;kedai|shop;beli|buy;jual|sell;sekilo|one kilo;buah|fruit;bawang|onion;cili|chilli;daging|meat;udang|prawn;segar|fresh;kurang sikit|a little cheaper',
+  s:['Sekilo udang berapa?|How much for a kilo of prawns?','Boleh kurang sikit?|Can you go a little cheaper?','Ikan ini segar?|Is this fish fresh?','Saya nak beli cili.|I want to buy chillies.'],
+  n:'Gentle bargaining is fine at wet markets and bazaars such as Geylang Serai, but not in supermarkets or food courts. Smile and use "makcik" or "pakcik".',
+  f:[['Bolehkah kurangkan harga?','Boleh kurang sikit?','Can you lower the price?'],['Membeli','Beli','Buy'],['Sedikit','Sikit','A little']]},
+ {id:'warna',t:'Warna & saiz',d:'Colours and sizes',v:'merah|red;putih|white;hitam|black;biru|blue;hijau|green;kuning|yellow;besar|big;kecil|small;baju|shirt / clothes;seluar|trousers;kasut|shoes;saiz|size',
+  s:['Ada saiz yang lebih besar?|Is there a bigger size?','Baju merah itu cantik.|That red shirt is pretty.','Kasut ini terlalu kecil.|These shoes are too small.','Saya suka warna hijau.|I like the colour green.'],
+  n:'Colours follow the noun: "baju merah" is a red shirt. Red and white, "merah putih", are the colours of the Singapore flag: red for brotherhood and equality, white for purity and virtue.',
+  f:[['Terlalu','Terlampau / Over sangat','Too (much)'],['Lebih besar','Besar lagi','Bigger'],['Cantik','Lawa','Pretty']]}
+]},
+{t:'Kesihatan & Badan',e:'Body and health',c:'#d6467e',i:'pulse',s:[
+ {id:'badan',t:'Badan',d:'Parts of the body',v:'kepala|head;mata|eye;telinga|ear;hidung|nose;mulut|mouth;tangan|hand / arm;kaki|leg / foot;perut|stomach;gigi|tooth;bahu|shoulder;rambut|hair',
+  s:['Kepala saya pening.|My head is spinning.','Basuh tangan dulu.|Wash your hands first.','Perut saya sakit.|My stomach hurts.','Kaki adik luka.|Little one\'s leg is hurt.'],
+  n:'Use your right hand to give, receive and eat; the left is traditionally kept for hygiene. Pointing with the right thumb rather than a finger is more polite.',
+  f:[['Sakit perut','Perut memulas','Stomach ache'],['Kepala','Kepala / Pala','Head'],['Membasuh','Basuh / Cuci','Wash']]},
+ {id:'klinik',t:'Di klinik',d:'At the clinic',v:'sakit|sick / painful;demam|fever;batuk|cough;selsema|cold / flu;ubat|medicine;doktor|doctor;klinik|clinic;sihat|healthy;pening|dizzy;cuti sakit|sick leave;rehat|rest;sembuh|recover',
+  s:['Saya demam sejak semalam.|I have had a fever since yesterday.','Makan ubat tiga kali sehari.|Take the medicine three times a day.','Saya perlu cuti sakit.|I need sick leave.','Semoga cepat sembuh!|Get well soon!'],
+  n:'Everyone in Singapore says "MC" (medical certificate) for sick leave. Medicine is "eaten" in Malay: "makan ubat".',
+  f:[['Sijil cuti sakit','MC','Medical certificate'],['Selsema','Flu / Selesema','Cold'],['Semoga cepat sembuh','Get well soon!','Get well soon']]}
+]},
+{t:'Perayaan & Budaya',e:'Festivals and culture',c:'#1d8a50',i:'moon',s:[
+ {id:'raya',t:'Hari Raya',d:'Hari Raya Aidilfitri',v:'Selamat Hari Raya|Happy Hari Raya;maaf zahir dan batin|I seek forgiveness, body and soul;duit raya|Raya money gift;ketupat|rice cake in woven palm leaves;rendang|slow-cooked spiced meat;kuih|traditional cakes;baju kurung|traditional dress for women;baju Melayu|traditional outfit for men;beraya|go visiting for Raya;kampung|village / hometown;pelita|oil lamp',
+  s:['Selamat Hari Raya, maaf zahir dan batin.|Happy Hari Raya, I seek your forgiveness.','Jom beraya rumah nenek!|Let\'s go visiting at grandma\'s house!','Adik dapat duit raya.|Little one got Raya money.','Mak masak rendang ini.|Mum cooked this rendang.'],
+  n:'Hari Raya Aidilfitri ends the fasting month. Families wear matching colours, visit elders first, and give duit raya in green packets. Geylang Serai is lit up and holds a big bazaar.',
+  f:[['Selamat Hari Raya Aidilfitri','Selamat Hari Raya! / Raya!','Happy Raya'],['Berkunjung','Beraya / Pergi rumah','Visit'],['Wang raya','Duit raya','Raya money']]},
+ {id:'puasa',t:'Ramadan',d:'Fasting month',v:'puasa|fast / fasting;sahur|pre-dawn meal;berbuka|break the fast;azan|call to prayer;masjid|mosque;solat|prayer;terawih|night prayers in Ramadan;bazar|bazaar;kurma|dates (fruit);lapar|hungry;haus|thirsty',
+  s:['Saya sedang berpuasa.|I am fasting.','Pukul berapa berbuka?|What time do we break the fast?','Jom sahur!|Let\'s have sahur!','Kita beli kurma di bazar.|We buy dates at the bazaar.'],
+  n:'Wish fasting friends "Selamat berpuasa". The fast is broken at maghrib, the sunset azan, often first with dates and water. It is considerate not to eat right in front of a fasting colleague.',
+  f:[['Berbuka puasa','Buka puasa','Break the fast'],['Bersahur','Sahur','Have the pre-dawn meal'],['Sembahyang','Solat','Pray']]},
+ {id:'kahwin',t:'Kenduri kahwin',d:'Malay weddings',v:'kahwin|marry;kenduri|feast;pengantin|bride / groom;bersanding|sit in state as a couple;jemput|invite;tetamu|guest;bunga telur|egg favour;hantaran|gift trays;kompang|hand drum;majlis|event / ceremony;tahniah|congratulations',
+  s:['Tahniah atas perkahwinan awak!|Congratulations on your wedding!','Jemput datang ke majlis kami.|Please come to our event.','Kenduri di void deck blok kami.|The feast is at our block\'s void deck.','Pengantin sangat cantik.|The bride is very beautiful.'],
+  n:'Singapore Malay weddings are often held at HDB void decks, with kompang drummers escorting the groom. Guests give "salam berisi": a handshake with an envelope of money.',
+  f:[['Berkahwin','Kahwin','Marry'],['Majlis perkahwinan','Kenduri kahwin','Wedding feast'],['Dijemput hadir','Jemput datang','You are invited']]}
+]},
+{t:'Sekolah & Kerja',e:'School and work',c:'#3a4f6e',i:'cap',s:[
+ {id:'sekolah',t:'Di sekolah',d:'At school',v:'cikgu|teacher;pelajar|student;buku|book;pensel|pencil;kelas|class;belajar|study / learn;faham|understand;soalan|question;jawab|answer;peperiksaan|exam;kerja rumah|homework;kantin|canteen',
+  s:['Cikgu, saya tak faham.|Teacher, I do not understand.','Esok ada peperiksaan.|There is an exam tomorrow.','Saya belajar bahasa Melayu.|I am learning Malay.','Jom ke kantin!|Let\'s go to the canteen!'],
+  n:'Malay is Singapore\'s national language, and the national anthem "Majulah Singapura" is sung in Malay. Teachers are addressed as "Cikgu".',
+  f:[['Guru','Cikgu','Teacher'],['Tidak faham','Tak faham','Do not understand'],['Peperiksaan','Exam','Exam']]},
+ {id:'kerja',t:'Di pejabat',d:'At work',v:'pejabat|office;mesyuarat|meeting;bos|boss;rakan sekerja|colleague;gaji|salary;cuti|leave / holiday;sibuk|busy;emel|email;tugas|task;syarikat|company;temu duga|interview;lewat|late',
+  s:['Saya ada mesyuarat pukul dua.|I have a meeting at two.','Bos saya sangat sibuk.|My boss is very busy.','Minggu depan saya cuti.|I am on leave next week.','Maaf, saya lewat.|Sorry, I am late.'],
+  n:'Office Malay in Singapore borrows freely from English: "meeting", "email", "boss". Formal letters use "Tuan/Puan" (Sir/Madam).',
+  f:[['Mesyuarat','Meeting','Meeting'],['Rakan sekerja','Kawan office','Colleague'],['Bercuti','Ambil cuti / Ambil leave','Take leave']]}
+]},
+{t:'Bahasa Basahan SG',e:'Everyday Singapore Malay',c:'#e2661f',i:'smile',s:[
+ {id:'slang',t:'Partikel & slanga',d:'Particles and slang',v:'lah|softener or emphasis;kan|right? / isn\'t it;je|only / just;pun|also / even;jom|let\'s go;tak|not;takde|don\'t have / there is none;camne|how (spoken);gila|crazy / very;best|great (loanword);paiseh|embarrassed (from Hokkien)',
+  s:['Jom makan lah!|Come on, let\'s eat!','Sedap kan?|Delicious, right?','Takde masalah.|No problem.','Camne nak pergi sana?|How do I get there?'],
+  n:'Singapore Malay shares particles with Singlish: "lah" softens or stresses, "kan" seeks agreement. "Camne" is a squashed "macam mana" (how).',
+  f:[['Macam mana?','Camne?','How?'],['Mari kita pergi','Jom!','Let\'s go!'],['Tidak ada','Takde','There is none']]},
+ {id:'rasa-hati',t:'Perasaan',d:'Feelings and reactions',v:'gembira|happy;sedih|sad;marah|angry;penat|tired;takut|scared;malu|shy / embarrassed;seronok|fun / enjoyable;bosan|bored;alamak|oh no!;aduh|ouch;wah|wow;syukur|grateful',
+  s:['Alamak, saya lupa!|Oh no, I forgot!','Saya penat sangat hari ini.|I am very tired today.','Seronoknya!|How fun!','Jangan marah, kawan.|Do not be angry, friend.'],
+  n:'"Alamak" is so common that Singaporeans of every race use it. Adding "-nya" to an adjective makes an exclamation: "seronoknya!" (how fun!), "mahalnya!" (so expensive!).',
+  f:[['Sangat penat','Penat gila','Very tired'],['Gembira','Happy / Suka','Happy'],['Malu','Segan / Paiseh','Shy, embarrassed']]}
+]}
+];
+const ALL=[];
+CH.forEach((c,ci)=>c.s.forEach(sk=>{sk.ci=ci;sk.idx=ALL.length;sk.c=c.c;sk.i=c.i;sk.V=sk.v.split(';').map(p=>p.split('|'));sk.S=sk.s.map(p=>p.split('|'));ALL.push(sk)}));
+const ALLV=[];{const seen=new Set();ALL.forEach(sk=>sk.V.forEach(([m,e])=>{const k=m.toLowerCase();if(!seen.has(k)){seen.add(k);ALLV.push({m,e,sk})}}))}
+
+/* ---------- roleplay ---------- */
+const RP=[
+{id:'kopi',t:'Order at the kopitiam',w:'Kopitiam, Tampines',who:'Pakcik Osman',c:'#9a5b2e',i:'cup',d:'Order a drink like a regular and pay up.',n:{
+ s:{m:'Assalamualaikum, adik! Nak minum apa?',e:'Peace be upon you, dear! What would you like to drink?',o:[
+  ['Waalaikumsalam, pakcik. Teh tarik satu, kurang manis.','And peace be upon you, uncle. One teh tarik, less sweet.','a','Perfect: you returned his salam and called him pakcik.',2],
+  ['Saya mahu teh.','I want tea.','a','Understood, but stiff for a kopitiam. Try "Teh satu, pakcik."',1],
+  ['Kamu, bagi saya kopi!','You, give me coffee!','s','Pakcik raises an eyebrow. "Kamu" sounds rude to an elder: use "pakcik".',0]]},
+ a:{m:'Panas ke ais?',e:'Hot or iced?',o:[
+  ['Ais, pakcik. Hari ini panas sangat!','Iced, uncle. It is very hot today!','b','',2],
+  ['Panas, terima kasih.','Hot, thank you.','b','',2],
+  ['Kosong.','Plain.','a','"Kosong" means no sugar. He asked hot (panas) or iced (ais).',0]]},
+ b:{m:'Minum sini atau bungkus?',e:'Drink here or takeaway?',o:[
+  ['Minum sini.','Drink here.','c','',2],
+  ['Bungkus, pakcik. Saya nak cepat.','Takeaway, uncle. I am in a hurry.','c','',2],
+  ['Berapa?','How much?','b','Answer his question first: sini (here) or bungkus (takeaway)?',0]]},
+ c:{m:'Okay. Satu lapan puluh.',e:'Okay. One dollar eighty.',o:[
+  ['Ini dua dolar.','Here is two dollars.','d','',2],
+  ['Mahalnya, pakcik!','So expensive, uncle!','c2','Friendly teasing is fine, but kopitiam prices are fixed.',1]]},
+ c2:{m:'Aiyo, mana ada mahal! Satu lapan puluh je.',e:'Aiyo, that is not expensive! Only 1.80.',o:[
+  ['Okay, ini dua dolar.','Okay, here is two dollars.','d','',2]]},
+ d:{m:'Ini baki dua puluh sen. Terima kasih, adik!',e:'Here is your twenty cents change. Thank you, dear!',o:[
+  ['Terima kasih, pakcik!','Thank you, uncle!','end','',2],
+  ['Sama-sama.','You are welcome.','end','"Sama-sama" replies to a thank-you. Here, thank him back: "Terima kasih, pakcik!"',1]]}}},
+{id:'mrt',t:'Lost at Paya Lebar MRT',w:'Paya Lebar station',who:'Kak Siti, station staff',c:'#2f6fd6',i:'bus',d:'Find your way to Geylang Serai market.',n:{
+ s:{m:'Selamat pagi! Ada apa-apa yang boleh saya bantu?',e:'Good morning! Is there anything I can help with?',o:[
+  ['Selamat pagi, kak. Pasar Geylang Serai di mana?','Good morning, sis. Where is Geylang Serai market?','a','',2],
+  ['Kak, saya sesat. Nak pergi Geylang Serai.','Sis, I am lost. I want to go to Geylang Serai.','a','',2],
+  ['Pasar mana?','Which market?','s','That asks her which market! Say where you want to go.',0]]},
+ a:{m:'Oh, dekat je. Keluar pintu A, kemudian belok kiri.',e:'Oh, it is near. Exit at A, then turn left.',o:[
+  ['Pintu A, belok kiri. Lepas tu?','Exit A, turn left. After that?','b','',2],
+  ['Jauh tak?','Is it far?','a2','',1],
+  ['Belok kanan?','Turn right?','a','She said "kiri", left. "Kanan" is right.',0]]},
+ a2:{m:'Tak jauh. Jalan kaki lima minit saja.',e:'Not far. Just a five-minute walk.',o:[
+  ['Okay. Lepas belok kiri?','Okay. After turning left?','b','',2]]},
+ b:{m:'Jalan terus. Pasar di sebelah kanan, seberang jalan.',e:'Go straight. The market is on the right, across the road.',o:[
+  ['Terus, sebelah kanan. Terima kasih, kak!','Straight, on the right. Thanks, sis!','end','',2],
+  ['Seberang jalan maksudnya?','What does "seberang jalan" mean?','b2','Asking is great learning.',1]]},
+ b2:{m:'Seberang jalan, across the road. Hati-hati melintas ya!',e:'Seberang jalan means across the road. Be careful crossing, okay!',o:[
+  ['Baik, terima kasih banyak!','Okay, thank you very much!','end','',2]]}}},
+{id:'pasar',t:'Bargain at Geylang Serai',w:'Geylang Serai Market',who:'Makcik Zainab, fishmonger',c:'#5d9b2a',i:'bag',d:'Buy fresh fish and haggle politely.',n:{
+ s:{m:'Mari, mari! Ikan segar, baru sampai!',e:'Come, come! Fresh fish, just arrived!',o:[
+  ['Makcik, ikan kembung ini berapa sekilo?','Auntie, how much per kilo is this mackerel?','a','',2],
+  ['Ikan ini segar ke?','Is this fish fresh?','a','',1],
+  ['Saya jual ikan.','I sell fish.','s','"Jual" means sell; "beli" means buy. You want to beli.',0]]},
+ a:{m:'Segar, baru sampai pagi tadi. Sepuluh dolar sekilo.',e:'Fresh, it arrived this morning. Ten dollars a kilo.',o:[
+  ['Mahalnya! Boleh kurang sikit, makcik?','So expensive! Can you go a bit cheaper, auntie?','b','',2],
+  ['Okay, saya nak sekilo.','Okay, I want a kilo.','c','Fair! Light bargaining is common but never required.',2],
+  ['Murah sangat!','Very cheap!','a','"Murah" is cheap. Saying it is very cheap will not get you a discount!',0]]},
+ b:{m:'Hmm... untuk adik, lapan dolar lah.',e:'Hmm... for you, eight dollars lah.',o:[
+  ['Okay, makcik. Saya ambil sekilo.','Okay, auntie. I will take a kilo.','c','',2],
+  ['Lima dolar?','Five dollars?','b2','',1]]},
+ b2:{m:'Aduh, tak boleh lah! Makcik rugi. Lapan dolar, harga akhir.',e:'Ouch, cannot lah! I would lose money. Eight dollars, final price.',o:[
+  ['Baik, lapan dolar. Sekilo.','Alright, eight dollars. One kilo.','c','',2]]},
+ c:{m:'Nak makcik siang ikan?',e:'Want me to clean the fish?',o:[
+  ['Boleh, tolong siang. Terima kasih!','Yes, please clean it. Thank you!','end','',2],
+  ['Tak payah, terima kasih.','No need, thank you.','end','',2],
+  ['Siang? Malam?','Day? Night?','c','"Siang" also means daytime, but "siang ikan" means to clean and gut the fish.',0]]}}},
+{id:'raya',t:'Hari Raya visit',w:'Makcik Rohana\'s flat, Pasir Ris',who:'Makcik Rohana',c:'#1d8a50',i:'moon',d:'Greet an elder, eat well and receive duit raya.',n:{
+ s:{m:'Eh, masuk, masuk! Selamat Hari Raya!',e:'Eh, come in, come in! Happy Hari Raya!',o:[
+  ['Selamat Hari Raya, makcik. Maaf zahir dan batin.','Happy Hari Raya, auntie. I seek your forgiveness.','a','Beautiful: the traditional Raya greeting.',2],
+  ['Selamat pagi, makcik.','Good morning, auntie.','a','Polite, but on Raya add "maaf zahir dan batin".',1],
+  ['Selamat malam!','Good night!','s','"Selamat malam" sounds like you are already leaving!',0]]},
+ a:{m:'Sama-sama, maaf zahir dan batin. Jom duduk. Nak minum air sirap?',e:'Same to you. Come, sit. Would you like rose syrup?',o:[
+  ['Boleh, terima kasih makcik.','Yes please, thank you auntie.','b','',2],
+  ['Air kosong saja, makcik. Terima kasih.','Just plain water, auntie. Thank you.','b','',2],
+  ['Tak nak, tak sedap.','Do not want, it is not nice.','a','Ouch! Decline gently: "Tak apa, makcik, terima kasih."',0]]},
+ b:{m:'Makanlah rendang dan ketupat ini. Makcik masak sendiri.',e:'Have some rendang and ketupat. I cooked it myself.',o:[
+  ['Wah, sedapnya rendang makcik!','Wow, your rendang is so delicious!','c','',2],
+  ['Pedas sikit, tapi sedap!','A bit spicy, but tasty!','c','',2],
+  ['Saya tak suka.','I do not like it.','b','Hosts take pride in Raya food. Try a little and say "Sedap, makcik!"',0]]},
+ c:{m:'Alhamdulillah. Ini, duit raya untuk adik.',e:'Thank God. Here, some Raya money for you.',o:[
+  ['Terima kasih, makcik! Semoga murah rezeki.','Thank you, auntie! May you be blessed with plenty.','end','A lovely blessing to give back.',2],
+  ['Terima kasih banyak, makcik!','Thank you very much, auntie!','end','',2],
+  ['Berapa ni?','How much is this?','c','Never check the amount in front of the giver! Just thank her.',0]]}}},
+{id:'klinik',t:'At the polyclinic',w:'Polyclinic, Woodlands',who:'Dr Farid',c:'#d6467e',i:'pulse',d:'Describe symptoms and get your MC.',n:{
+ s:{m:'Selamat petang. Apa masalah awak hari ini?',e:'Good afternoon. What is the problem today?',o:[
+  ['Saya demam dan batuk sejak semalam.','I have had a fever and cough since yesterday.','a','',2],
+  ['Kepala saya pening, doktor.','My head is spinning, doctor.','a','',2],
+  ['Saya sihat, doktor.','I am healthy, doctor.','s','Then why see a doctor? Describe a symptom: demam, batuk, pening...',0]]},
+ a:{m:'Ada sakit tekak juga?',e:'Do you have a sore throat too?',o:[
+  ['Ya, sakit sikit.','Yes, a little sore.','b','',2],
+  ['Tak ada.','No.','b','',2],
+  ['Tekak apa?','What is "tekak"?','a2','',1]]},
+ a2:{m:'Tekak, throat. Sakit bila menelan?',e:'Tekak means throat. Does it hurt when you swallow?',o:[
+  ['Oh, ya. Sakit bila menelan.','Oh, yes. It hurts when I swallow.','b','',2],
+  ['Tak sakit.','It does not hurt.','b','',2]]},
+ b:{m:'Saya beri ubat. Makan ubat tiga kali sehari selepas makan.',e:'I will give you medicine. Take it three times a day after meals.',o:[
+  ['Tiga kali sehari. Doktor, saya perlu MC?','Three times a day. Doctor, do I need an MC?','c','',2],
+  ['Sekali seminggu?','Once a week?','b','Listen again: "tiga kali sehari", three times a day.',0]]},
+ c:{m:'Ya, saya beri cuti sakit dua hari. Banyakkan minum air dan rehat.',e:'Yes, two days of sick leave. Drink plenty of water and rest.',o:[
+  ['Baik, terima kasih doktor!','Okay, thank you doctor!','end','',2],
+  ['Dua minggu?','Two weeks?','c','"Hari" is days; "minggu" is weeks.',0]]}}}
+];
+
+/* ---------- phrasebook, grammar, roots ---------- */
+const PHR=[
+ {t:'Emergency and help',n:'Singapore emergency numbers: 995 for ambulance and fire (SCDF), 999 for police.',p:[['Tolong!','Help!'],['Panggil ambulans!','Call an ambulance!'],['Saya sesat.','I am lost.'],['Di mana tandas?','Where is the toilet?'],['Saya tak faham.','I do not understand.'],['Boleh cakap perlahan sikit?','Can you speak a little slower?']]},
+ {t:'Home and mosque etiquette',n:'Remove your shoes before entering homes and mosques. Give and receive with your right hand. Dress modestly when visiting a mosque; many provide robes.',p:[['Assalamualaikum','Peace be upon you (said at the door)'],['Boleh saya masuk?','May I come in?'],['Bismillah','In the name of God (said before eating)'],['Alhamdulillah','Praise be to God'],['Insya-Allah','God willing'],['Jemput makan','Please, help yourself to the food']]},
+ {t:'Small talk',n:'Questions about food, family and the weather are friendly openers, not nosy ones.',p:[['Dah makan?','Have you eaten?'],['Sibuk ke hari ini?','Busy today?'],['Panas betul hari ini!','So hot today!'],['Tinggal kat mana?','Where do you live?'],['Kerja apa?','What do you do?'],['Jumpa lagi, jaga diri.','See you, take care.']]},
+ {t:'Compliments and wishes',n:'A blessing in return is the warmest way to answer a gift: "semoga murah rezeki" (may you be blessed with plenty).',p:[['Cantiknya!','How beautiful!'],['Pandainya!','How clever!'],['Tahniah!','Congratulations!'],['Selamat hari jadi','Happy birthday'],['Semoga berjaya','Good luck, may you succeed'],['Semoga cepat sembuh','Get well soon']]},
+ {t:'Singapore Malay identity',n:'Malay is the national language of Singapore and is used in the anthem and military commands, while English is the main working language.',p:[['Majulah Singapura','Onward Singapore, the national anthem'],['Bahasa Kebangsaan','National language'],['Gotong-royong','Working together as a community'],['Semangat kampung','Kampung spirit, neighbourliness'],['Geylang Serai','Historic heart of the Malay community'],['Kampong Glam','Historic Malay quarter around Sultan Mosque']]}
+];
+const GRAM=[
+ ['Word order','Malay follows subject, verb, object, like English: "Saya makan nasi" (I eat rice). Describing words come after the noun: "rumah besar" (big house), "kucing hitam" (black cat).'],
+ ['No verb tenses','Verbs never change form. Time comes from words: "sudah/dah" (already), "sedang" (in the middle of), "akan" (will), "belum" (not yet). "Saya dah makan" means I have eaten.'],
+ ['Saying no','"Tidak/tak" negates verbs and adjectives (tak sedap). "Bukan" negates nouns (bukan kucing, not a cat). "Jangan" means don\'t in commands (jangan lari). "Belum" is not yet.'],
+ ['Plurals by doubling','Repeat the noun for plural: "budak-budak" (children), "buku-buku" (books). Skip it when a number is given: "tiga buku", not "tiga buku-buku".'],
+ ['Question words','apa (what), siapa (who), di mana / kat mana (where), bila (when), kenapa (why), macam mana / camne (how), berapa (how much / how many). The particle "-kah" or rising tone makes yes or no questions.'],
+ ['Possession','The owner comes after the thing: "buku saya" (my book), "rumah Ali" (Ali\'s house). "-nya" means his, her or its: "namanya" (his or her name).'],
+ ['Affixes build words','Roots grow into new words: ajar (teach), belajar (study), mengajar (to teach), pelajar (student), pelajaran (lesson). Try the decoder above to break words apart.'],
+ ['Counters','Formal Malay uses classifiers: "seorang" for people, "seekor" for animals, "sebuah" for big objects, "sebiji" for small round things. Spoken SG Malay often drops them.']
+];
+const ROOTS={ajar:'teach',beli:'buy',jual:'sell',tulis:'write',baca:'read',main:'play',jalan:'walk / road',kerja:'work',masak:'cook',tolong:'help',pukul:'hit / o\'clock',buka:'open',tutup:'close',guna:'use',cuci:'wash',basuh:'wash',cakap:'speak',lari:'run',tidur:'sleep',duduk:'sit',ambil:'take',beri:'give',tanya:'ask',jawab:'answer',kenal:'know (someone)',dengar:'hear',lihat:'see',pandu:'drive',pakai:'wear / use',sakit:'sick / pain',besar:'big',baik:'good',tinggi:'tall / high',senang:'easy',kawan:'friend',nyanyi:'sing',sapu:'sweep',pilih:'choose',simpan:'keep / save',bantu:'help',faham:'understand',ingat:'remember',lupa:'forget',jumpa:'meet',makan:'eat',minum:'drink',tinggal:'live / stay',datang:'come',pergi:'go',kahwin:'marry',jemput:'invite',puasa:'fast',sihat:'healthy',sembuh:'recover',bersih:'clean',cantik:'pretty',kecil:'small',panas:'hot',sejuk:'cold',lambat:'slow / late',cepat:'fast',kata:'say / word',tari:'dance',hantar:'send',kirim:'send',bayar:'pay',cari:'look for',dapat:'get',gembira:'happy',sedih:'sad',marah:'angry',takut:'afraid',lawat:'visit',raya:'celebration',terbang:'fly',lukis:'draw',ubat:'medicine',rumah:'house',kenyang:'full (after eating)',jaga:'look after',tahu:'know',fikir:'think',rasa:'feel / taste',buat:'do / make',sambut:'celebrate / welcome',hidang:'serve (food)',siang:'clean fish / daytime',putus:'break off',mula:'start',habis:'finish',henti:'stop',tunggu:'wait',bangun:'wake up / build',ganti:'replace',sedap:'delicious',budak:'child'};
+const DICT={};ALLV.forEach(v=>{if(!v.m.includes(' '))DICT[v.m.toLowerCase()]=v.e});Object.assign(DICT,ROOTS);
+
+/* ---------- state ---------- */
+const KEY='kakimelayu.v1';
+const DEF=()=>({v:1,xp:0,gems:60,hearts:5,heartTs:Date.now(),streak:0,lastDay:'',freezes:0,daily:{d:'',xp:0,done:false},goal:20,skills:{},weak:{},rp:{},best:0,sound:true,rate:0.9,lessons:0,updated:0});
+function migrate(o){const d=DEF();if(!o||typeof o!=='object')return d;
+ for(const k in d){if(o[k]!==undefined&&o[k]!==null&&typeof o[k]===typeof d[k])d[k]=o[k]}
+ ['xp','gems','hearts','streak','freezes','goal','best','lessons','heartTs','updated','rate'].forEach(k=>{if(!Number.isFinite(d[k]))d[k]=DEF()[k]});
+ d.hearts=Math.max(0,Math.min(5,Math.round(d.hearts)));d.freezes=Math.max(0,Math.min(2,d.freezes|0));
+ const sk={};for(const k in d.skills){const l=d.skills[k]&&d.skills[k].l;if(Number.isFinite(l))sk[k]={l:Math.max(0,Math.min(3,l|0))}}d.skills=sk;
+ const wk={};for(const k in d.weak){const w=d.weak[k];if(w&&typeof w==='object')wk[String(k)]={e:String(w.e||''),b:Math.max(0,Math.min(4,w.b|0)),due:Number(w.due)||0,miss:Number(w.miss)||1}}d.weak=wk;
+ if(typeof d.daily!=='object')d.daily=DEF().daily;
+ return d}
+let S;try{S=migrate(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=DEF()}
+let localOK=true;
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){localOK=false}}
+function save(){S.updated=Date.now();saveLocal();setSync(cloud.ref?'syncing':(localOK?'local':'err'));schedulePush();renderTop()}
+
+/* ---------- cloud sync (Claude artifact db, per-person private doc) ---------- */
+const cloud={ref:null,db:null,timer:0,busy:false,again:false,dl:null,tts:null};
+function setSync(st){const b=$('#sSync');if(!b)return;b.className='stat st-sync '+st;
+ const m={synced:['Synced','Progress synced to your account'],syncing:['Syncing','Saving to your account...'],local:['Saved','Saved on this device'+(cloud.ref?'':' (cloud sync not available here)')],err:['Not saved','This browser blocked storage: export a backup in Settings']};
+ const [t,tip]=m[st]||m.local;b.querySelector('span').textContent=t;b.title=tip}
+function schedulePush(){if(!cloud.ref)return;clearTimeout(cloud.timer);cloud.timer=setTimeout(push,1200)}
+async function push(){if(!cloud.ref)return;if(cloud.busy){cloud.again=true;return}cloud.busy=true;
+ try{await cloud.ref.set({state:JSON.stringify(S),updated:S.updated});setSync('synced')}catch(e){setSync('local')}
+ cloud.busy=false;if(cloud.again){cloud.again=false;push()}}
+async function initCloud(){
+ if(!window.claude||typeof window.claude.use!=='function'){setSync(localOK?'local':'err');return}
+ try{
+  claude.use('downloads').then(d=>{cloud.dl=d}).catch(()=>{});
+  claude.use('tts').then(t=>{cloud.tts=t}).catch(()=>{});
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+  if(!db||!user){setSync('local');return}
+  const id=await user.id();if(!id){setSync('local');return}
+  const ref=db.doc('data/users/'+id+'/progress');
+  setSync('syncing');
+  const snap=await ref.get();
+  cloud.ref=ref;
+  if(snap.exists){const r=snap.data();let rs=null;try{rs=JSON.parse(r.state)}catch(e){}
+   if(rs&&(Number(rs.updated)||0)>(S.updated||0)){S=migrate(rs);saveLocal();boot(true);toast('Progress restored from your account');setSync('synced')}
+   else if((S.updated||0)>(rs?Number(rs.updated)||0:0))push();else setSync('synced')}
+  else if(!(snap.metadata&&snap.metadata.fromCache)){if(S.updated)push();else setSync('synced')}
+  else setSync('local');
+ }catch(e){cloud.ref=null;setSync('local')}}
+
+/* ---------- streak, hearts, xp ---------- */
+const HEART_MS=30*60*1000;
+function regen(){if(S.hearts>=5){S.heartTs=Date.now();return false}const n=Math.floor((Date.now()-S.heartTs)/HEART_MS);if(n>0){S.hearts=Math.min(5,S.hearts+n);S.heartTs+=n*HEART_MS;return true}return false}
+function nextHeartIn(){const ms=HEART_MS-(Date.now()-S.heartTs);const m=Math.max(0,Math.ceil(ms/60000));return m+' min'}
+function loseHeart(){if(S.hearts>=5)S.heartTs=Date.now();S.hearts=Math.max(0,S.hearts-1)}
+function dayRoll(){const t=today();if(S.daily.d!==t)S.daily={d:t,xp:0,done:false}}
+function checkStreak(){if(!S.lastDay||!S.streak)return;const gap=dayDiff(S.lastDay,today());if(gap<=1)return;const missed=gap-1;
+ if(S.freezes>=missed){S.freezes-=missed;S.lastDay=yesterday();setTimeout(()=>toast(`A streak freeze saved your ${S.streak}-day streak`),600)}
+ else{const old=S.streak;S.streak=0;setTimeout(()=>toast(`Your ${old}-day streak ended. Start a new one today!`),600)}}
+function touchStreak(){const t=today();if(S.lastDay===t)return;S.streak=S.lastDay===yesterday()?S.streak+1:1;S.lastDay=t;toast(`Streak: ${S.streak} day${S.streak>1?'s':''}! Teruskan!`)}
+function addXP(x){S.xp+=x;dayRoll();S.daily.xp+=x;if(!S.daily.done&&S.daily.xp>=S.goal){S.daily.done=true;S.gems+=10;setTimeout(()=>toast('Daily goal reached! +10 gems'),900)}touchStreak()}
+function addWeak(m,e){const w=S.weak[m];S.weak[m]={e,b:0,due:Date.now(),miss:(w?w.miss:0)+1}}
+const lvl=sk=>(S.skills[sk.id]&&S.skills[sk.id].l)||0;
+const unlocked=sk=>sk.idx===0||lvl(ALL[sk.idx-1])>=1;
+
+/* ---------- audio ---------- */
+let actx=null;
+function beep(ok){if(!S.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;
+ (ok?[523,784]:[220,180]).forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=ok?'sine':'square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(ok?.18:.06,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.18);o.connect(g).connect(actx.destination);o.start(t+i*.09);o.stop(t+i*.09+.2)})}catch(e){}}
+function webSpeak(text,rate){if(!('speechSynthesis' in window))return false;try{const u=new SpeechSynthesisUtterance(text);const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^ms/i.test(v.lang))||vs.find(v=>/^id/i.test(v.lang));if(v){u.voice=v;u.lang=v.lang}else u.lang='ms-MY';u.rate=rate;speechSynthesis.cancel();speechSynthesis.speak(u);return true}catch(e){return false}}
+function speak(text,slow){const rate=slow?0.6:S.rate;if(cloud.tts){cloud.tts.speak(text,{language:'ms',rate:Math.max(.7,rate)}).catch(()=>webSpeak(text,rate))}else if(!webSpeak(text,rate))toast('Audio is not available in this browser')}
+const canSpeak=()=>!!cloud.tts||('speechSynthesis' in window);
+
+/* ---------- UI shell ---------- */
+function toast(msg){const t=document.createElement('div');t.className='tt';t.textContent=msg;$('#toast').appendChild(t);setTimeout(()=>t.remove(),3200)}
+function renderTop(){
+ $('#sStreak').innerHTML=ic('flame',1)+`<b>${S.streak}</b>`+(S.freezes?`<small style="font-size:11px;display:flex;align-items:center">${ic('snow')}${S.freezes}</small>`:'');
+ $('#sXp').innerHTML=ic('bolt',1)+`<b>${S.xp}</b>`;
+ $('#sGem').innerHTML=ic('gem',1)+`<b>${S.gems}</b>`;
+ $('#sHeart').innerHTML=ic('heart',1)+`<b>${S.hearts}</b>`;
+ $('#sHeart').title=S.hearts<5?`Hearts: ${S.hearts}/5. Next heart in ${nextHeartIn()}`:'Hearts: 5/5'}
+const TABS={learn:['Learn','map'],roleplay:['Roleplay','chat'],kamus:['Kamus','book'],practice:['Practice','target']};
+document.querySelectorAll('#tabs a').forEach(a=>{const [l,i]=TABS[a.dataset.tab];a.innerHTML=ic(i)+`<span>${l}</span>`});
+$('#sSet').innerHTML=ic('sliders');
+let tab='learn';
+function route(){const h=location.hash.slice(1);tab=TABS[h]?h:'learn';document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
+ if(tab!=='roleplay')rpState=null;render();window.scrollTo(0,0)}
+function render(){({learn:renderLearn,roleplay:renderRP,kamus:renderKamus,practice:renderPractice})[tab]()}
+
+/* modal */
+function modal(html){$('#mbox').innerHTML=`<button class="close" data-close aria-label="Close">${ic('x')}</button>`+html;$('#modal').classList.add('on');setTimeout(()=>{const f=$('#mbox [autofocus]')||$('#mbox .close');f&&f.focus()},30)}
+function closeModal(){$('#modal').classList.remove('on')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeModal()});
+
+/* ---------- LEARN ---------- */
+function nextSkill(){return ALL.find(s=>unlocked(s)&&lvl(s)<1)||ALL.find(s=>unlocked(s)&&lvl(s)<3)||ALL[0]}
+function renderLearn(){
+ dayRoll();const nx=nextSkill();const pct=Math.min(100,S.daily.xp/S.goal*100);
+ let h=`<section class="hero"><div><h1>Jom belajar!</h1><div class="muted" style="font-weight:700">Singapore Malay, one bite-size lesson at a time.</div>
+ <div class="goal"><span class="pill">${ic('target')} Daily goal</span><div class="bar" aria-label="Daily goal progress"><i style="width:${pct}%"></i></div><b>${S.daily.xp}/${S.goal} XP</b></div></div>
+ <div style="display:grid;gap:10px"><button class="btn" data-go="${nx.idx}">${ic('bolt',1)} Continue</button><button class="btn alt" id="roadBtn">${ic('map')} Roadmap</button></div></section>`;
+ let gi=0;
+ CH.forEach((c,ci)=>{const cr=c.s.reduce((a,s)=>a+lvl(s),0);
+  h+=`<section class="ch" id="ch-${ci}" style="--c:${c.c}"><div class="chhead">${ic(c.i)}<div><small>Chapter ${ci+1}</small><h2>${esc(c.t)}</h2><p>${esc(c.e)}</p></div><div class="cp">${ic('crown',1)} ${cr}/${c.s.length*3}</div></div><div class="path">`;
+  c.s.forEach(sk=>{const L=lvl(sk),u=unlocked(sk),cur=sk===nx;const x=Math.sin(gi++*0.95).toFixed(2);
+   h+=`<div class="nw" style="--x:${x}">${cur?`<span class="tag">${L?'Teruskan':'Mula'}</span><span class="ring"></span>`:''}
+   <button class="node${u?'':' lock'}${L===3?' gold':''}" data-sk="${sk.idx}" aria-label="${esc(sk.t)}, level ${L} of 3${u?'':', locked'}">${u?ic(L===3?'crown':sk.i,L===3):ic('lock')}${L?`<span class="lv">${ic('crown',1)}${L}</span>`:''}</button>
+   <div class="nl">${esc(sk.t)}<div class="muted small">${esc(sk.d)}</div></div></div>`});
+  h+='</div></section>'});
+ $('#view').innerHTML=h;
+ $('#roadBtn').onclick=roadmap;
+ $('#view').querySelectorAll('[data-sk],[data-go]').forEach(b=>b.onclick=()=>skillSheet(ALL[+(b.dataset.sk??b.dataset.go)]));
+}
+function roadmap(){
+ modal(`<h3>Course roadmap</h3><p class="muted">Ten chapters, ${ALL.length} skills. Tap a chapter to jump to it.</p><div style="display:grid;gap:8px;margin-top:12px">`+
+ CH.map((c,ci)=>{const cr=c.s.reduce((a,s)=>a+lvl(s),0),mx=c.s.length*3,u=unlocked(c.s[0]);
+  return `<button class="lvl" data-ch="${ci}" style="--c:${c.c}"><span class="cr" style="background:${c.c};color:#fff">${u?ic(c.i):ic('lock')}</span><span style="flex:1"><b>${ci+1}. ${esc(c.t)}</b><span class="muted small">${esc(c.e)} · ${c.s.length} skills</span><span class="bar" style="height:8px;margin-top:6px;display:block"><i style="width:${cr/mx*100}%;background:${c.c}"></i></span></span><span class="pill">${cr}/${mx}</span></button>`}).join('')+'</div>');
+ $('#mbox').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{closeModal();if(tab!=='learn')location.hash='learn';setTimeout(()=>{const el=$('#ch-'+b.dataset.ch);el&&el.scrollIntoView({behavior:'smooth'})},60)})}
+const LVN=['','Recognition','Sentence building','Recall without hints'];
+const LVD=['','Pick meanings, listen and match.','Arrange words into sentences and fill gaps.','Type everything from memory. Gold crown.'];
+function skillSheet(sk){
+ const L=lvl(sk),u=unlocked(sk);
+ let h=`<div style="display:flex;gap:12px;align-items:center;padding-right:50px"><span class="node" style="--c:${sk.c};width:56px;height:52px;box-shadow:none;flex:none">${ic(sk.i)}</span><div><span class="muted small" style="font-weight:800">Chapter ${sk.ci+1} · ${esc(CH[sk.ci].t)}</span><h3>${esc(sk.t)}</h3></div></div><p class="muted" style="margin:6px 0 0">${esc(sk.d)}</p>`;
+ if(!u)h+=`<div class="note">${ic('lock')} Finish Level 1 of "${esc(ALL[sk.idx-1].t)}" to unlock this skill.</div>`;
+ h+='<div class="lvls">'+[1,2,3].map(n=>{const done=L>=n,nxt=L+1===n,ok=u&&n<=L+1;
+  return `<button class="lvl${done?' done':''}${nxt&&u?' next':''}" data-l="${n}" ${ok?'':'disabled'}><span class="cr">${done?ic('crown',1):ok?ic('star'):ic('lock')}</span><span style="flex:1"><b>Level ${n}: ${LVN[n]}</b><span class="muted small">${LVD[n]}</span></span><span class="pill">${done?'Replay':ok?'Start':'Locked'}</span></button>`}).join('')+'</div>';
+ h+=`<details${L?'':' open'}><summary>Tips and notes</summary><div class="note">${esc(sk.n)}</div>
+ <h4 style="margin:10px 0 4px">Formal vs spoken SG</h4><div class="scroll"><table><thead><tr><th>Formal (baku)</th><th>Spoken SG</th><th>Meaning</th></tr></thead><tbody>${sk.f.map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td class="muted">${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
+ <h4 style="margin:14px 0 6px">Words in this skill</h4><div class="vlist">${sk.V.map(([m,e])=>`<div class="vi"><button class="say" data-say="${esc(m)}" aria-label="Hear ${esc(m)}">${ic('speaker')}</button><div><b>${esc(m)}</b><small>${esc(e)}</small></div></div>`).join('')}</div></details>`;
+ modal(h);
+ $('#mbox').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{closeModal();startLesson(sk,+b.dataset.l)});
+}
+document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){e.preventDefault();speak(s.dataset.say,s.dataset.slow)}});
+
+/* ---------- question building ---------- */
+const words=s=>s.replace(/[.,!?]/g,'').split(/\s+/).filter(Boolean);
+const singles=()=>ALLV.filter(v=>!v.m.includes(' ')).map(v=>v.m);
+function distract(pool,ans,k){const a=[...new Set(pool.filter(x=>x&&x!==ans&&x.toLowerCase()!==ans.toLowerCase()))];let r=shuffle(a).slice(0,3);
+ if(r.length<3){const g=shuffle(ALLV.map(v=>v[k]).filter(x=>x!==ans&&!r.includes(x)));r=r.concat(g.slice(0,3-r.length))}return r}
+function Q(t,it,pool,L){
+ const [m,e]=it;
+ switch(t){
+ case 'mc':return{t,m,e,prompt:'What does this mean?',big:m,opts:shuffle([e,...distract(pool.map(p=>p[1]),e,'e')]),ans:e};
+ case 'mcr':return{t,m,e,prompt:'Choose the Malay for',big:e,opts:shuffle([m,...distract(pool.map(p=>p[0]),m,'m')]),ans:m};
+ case 'listen':return{t,m,e,prompt:'Tap what you hear',opts:shuffle([m,...distract(pool.map(p=>p[0]),m,'m')]),ans:m};
+ case 'type':return{t,m,e,prompt:'Write this in Malay',big:e,ans:m,hint:L<3?`Starts with "${m.slice(0,2)}", ${m.length} letters`:''};
+ case 'ltype':return{t,m,e,prompt:'Type what you hear',ans:m};
+ case 'tsent':return{t,m,e,prompt:'Translate into Malay',big:e,ans:m};
+ case 'build':{const ws=words(m);const sing=new Set(ws.map(w=>w.toLowerCase()));const extra=shuffle(pool.map(p=>p[0]).concat(singles()).filter(w=>!w.includes(' ')&&!sing.has(w.toLowerCase()))).slice(0,L===1?2:4);
+  return{t,m,e,prompt:'Translate this sentence',big:e,ans:m,tiles:shuffle(ws.concat(extra))}}
+ case 'fill':{const ws=m.split(' ');const vs=new Set(pool.map(p=>p[0].toLowerCase()));let idx=ws.findIndex(w=>vs.has(norm(w)));if(idx<0)idx=ws.reduce((b,w,i)=>norm(w).length>norm(ws[b]).length?i:b,0);
+  const word=norm(ws[idx]);const disp=ws.map((w,i)=>i===idx?'<span class="blank">____</span>'+esc(w.replace(/[^.,!?]/g,'')):esc(w)).join(' ');
+  return{t,m,e,prompt:'Fill in the blank',disp,ans:word,opts:shuffle([word,...distract(pool.map(p=>p[0]).filter(x=>!x.includes(' ')).concat(singles()),word,'m')])}}
+ }}
+function matchQ(pool){const ps=[];const seenE=new Set();for(const p of shuffle(pool)){if(!seenE.has(p[1])){seenE.add(p[1]);ps.push(p)}if(ps.length===4)break}
+ return{t:'match',prompt:'Tap the matching pairs',pairs:ps,left:shuffle(ps.map((p,i)=>i)),right:shuffle(ps.map((p,i)=>i)),done:new Set()}}
+const PLANS={1:['mc','listen','mcr','match','mc','build','mcr','mc'],2:['mcr','build','fill','match','type','build','listen','fill'],3:['type','tsent','ltype','type','tsent','match','type','ltype']};
+function buildLesson(sk,L){
+ const V=shuffle(sk.V),SS=shuffle(sk.S);let vi=0,si=0;
+ return PLANS[L].map(t=>{if(t==='match')return matchQ(sk.V);
+  if(!canSpeak()&&(t==='listen'||t==='ltype'))t=t==='listen'?'mcr':'type';
+  const it=['build','fill','tsent'].includes(t)?SS[si++%SS.length]:V[vi++%V.length];return Q(t,it,sk.V,L)})}
+function poolUnlocked(){const sks=ALL.filter(s=>lvl(s)>0);return (sks.length?sks:[ALL[0]]).flatMap(s=>s.V)}
+function buildReview(n){
+ const now=Date.now();const ws=Object.entries(S.weak).sort((a,b)=>(a[1].due>now)-(b[1].due>now)||a[1].due-b[1].due).slice(0,n);
+ const pool=poolUnlocked();const items=ws.map(([m,w])=>[m,w.e,true]);
+ for(const p of shuffle(pool)){if(items.length>=n)break;if(!items.some(i=>i[0]===p[0]))items.push([p[0],p[1],false])}
+ return items.map((it,i)=>{const isSent=it[0].split(' ').length>3;const t=isSent?'build':['mc','mcr','type'][i%3];const q=Q(t,it,pool,2);q.weak=it[2];return q})}
+
+/* ---------- lesson player ---------- */
+let LS=null;const LO=$('#lesson');
+function startLesson(sk,L){regen();if(S.hearts<=0){outOfHearts();return}
+ LS={mode:'lesson',sk,L,q:buildLesson(sk,L),i:0,ok:0,wrong:0,re:new Set(),answered:false,sel:null,t0:Date.now()};openPlayer()}
+function startReview(heart){const q=buildReview(heart?5:8);LS={mode:heart?'heart':'review',q,i:0,ok:0,wrong:0,re:new Set(),answered:false,sel:null,t0:Date.now()};openPlayer()}
+function startLightning(){const pool=poolUnlocked();const gen=()=>Q(Math.random()<.5?'mc':'mcr',pick(pool),pool,1);
+ LS={mode:'lightning',gen,q:[gen()],i:0,ok:0,wrong:0,end:Date.now()+60000,sel:null,answered:false};openPlayer();
+ LS.tick=setInterval(()=>{if(!LS||LS.mode!=='lightning')return;const left=LS.end-Date.now();const b=$('#ltime');if(b){b.style.width=Math.max(0,left/600)+'%';$('#lsec').textContent=Math.max(0,Math.ceil(left/1000))+'s'}if(left<=0){clearInterval(LS.tick);finish()}},200)}
+function openPlayer(){LO.classList.add('on');document.body.style.overflow='hidden';renderQ()}
+function closePlayer(){if(LS&&LS.tick)clearInterval(LS.tick);LS=null;LO.classList.remove('on');document.body.style.overflow='';renderTop();render()}
+function header(){const lt=LS.mode==='lightning';
+ return `<div class="lh"><button class="close" style="position:static" id="lquit" aria-label="Quit">${ic('x')}</button>
+ <div class="bar"><i ${lt?`id="ltime" style="width:${Math.max(0,(LS.end-Date.now())/600)}%;background:var(--gold)"`:`style="width:${LS.i/LS.q.length*100}%"`}></i></div>
+ ${lt?`<b id="lsec">${Math.max(0,Math.ceil((LS.end-Date.now())/1000))}s</b><span class="pill">${ic('bolt',1)} ${LS.ok}</span>`:LS.mode==='lesson'?`<span class="hearts">${ic('heart',1)} ${S.hearts}</span>`:`<span class="pill">Practice</span>`}</div>`}
+function renderQ(){
+ const q=LS.q[LS.i];LS.sel=q.t==='build'?[]:null;LS.answered=false;
+ let b=`<p class="qp">${esc(q.prompt)}</p>`;
+ const sayBtn=m=>`<button class="say" data-say="${esc(m)}" aria-label="Play audio">${ic('speaker')}</button>`;
+ const optsH=()=>`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><kbd>${i+1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>`;
+ if(q.t==='mc')b+=`<div class="qbig">${sayBtn(q.m)}<span>${esc(q.big)}</span></div>`+optsH();
+ if(q.t==='mcr')b+=`<div class="qbig"><span>${esc(q.big)}</span></div>`+optsH();
+ if(q.t==='listen'||q.t==='ltype')b+=`<div class="big-say"><button data-say="${esc(q.m)}" aria-label="Play">${ic('speaker')}</button><button class="slow" data-say="${esc(q.m)}" data-slow="1" aria-label="Play slowly">${ic('snail')}</button></div>`;
+ if(q.t==='listen')b+=optsH();
+ if(q.t==='type'||q.t==='tsent')b+=`<div class="qbig"><span>${esc(q.big)}</span></div>`;
+ if(['type','tsent','ltype'].includes(q.t))b+=`<input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type in Malay" aria-label="Your answer">${q.hint?`<div class="hint">Hint: ${esc(q.hint)}</div>`:''}`;
+ if(q.t==='build')b+=`<div class="qbig">${esc(q.big)}</div><div class="slot" id="slot" aria-label="Your sentence"></div><div class="bank">${q.tiles.map((w,i)=>`<button class="tile" data-ti="${i}">${esc(w)}</button>`).join('')}</div>`;
+ if(q.t==='fill')b+=`<div class="sent">${q.disp}</div><p class="muted">${esc(q.e)}</p>`+optsH();
+ if(q.t==='match')b+=`<div class="match"><div>${q.left.map(i=>`<button class="mt" data-ml="${i}">${esc(q.pairs[i][0])}</button>`).join('')}</div><div>${q.right.map(i=>`<button class="mt" data-mr="${i}">${esc(q.pairs[i][1])}</button>`).join('')}</div></div>`;
+ const lt=LS.mode==='lightning';
+ LO.innerHTML=header()+`<div class="lb"><div>${b}</div></div>`+(lt?'':`<div class="lf" id="lf"><div><span class="fbt"></span><button class="btn" id="chk" disabled>Check</button></div></div>`);
+ $('#lquit').onclick=quitLesson;
+ if($('#chk'))$('#chk').onclick=onCheck;
+ const inp=$('#ans');if(inp){inp.oninput=()=>{$('#chk').disabled=!inp.value.trim()};setTimeout(()=>inp.focus(),50)}
+ if((q.t==='listen'||q.t==='ltype'))setTimeout(()=>speak(q.m),250);
+ if(q.t==='match'){q.done=new Set();q.ls=null;q.miss=false}
+}
+LO.addEventListener('click',e=>{if(!LS)return;const q=LS.q[LS.i];
+ const o=e.target.closest('.opt');if(o&&!LS.answered){LO.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');LS.sel=+o.dataset.i;
+  if(q.t==='mcr'||q.t==='fill'){} if(q.t==='mc'||q.t==='listen'){} if(LS.mode==='lightning'){onCheck();return}$('#chk').disabled=false;return}
+ const t=e.target.closest('.tile');if(t&&!LS.answered){const i=+t.dataset.ti;
+  if(t.parentElement.id==='slot'){LS.sel=LS.sel.filter(x=>x!==i);t.remove();LO.querySelector(`.bank [data-ti="${i}"]`).classList.remove('used')}
+  else{if(t.classList.contains('used'))return;LS.sel.push(i);t.classList.add('used');const c=document.createElement('button');c.className='tile';c.dataset.ti=i;c.textContent=q.tiles[i];$('#slot').appendChild(c)}
+  $('#chk').disabled=!LS.sel.length;return}
+ const m=e.target.closest('.mt');if(m&&!LS.answered){
+  if(m.dataset.ml!==undefined){LO.querySelectorAll('[data-ml]').forEach(x=>x.classList.remove('sel'));m.classList.add('sel');q.ls=+m.dataset.ml;speak(q.pairs[q.ls][0]);return}
+  if(q.ls===null||q.ls===undefined){m.classList.add('shake');setTimeout(()=>m.classList.remove('shake'),300);return}
+  const r=+m.dataset.mr;const lb=LO.querySelector(`[data-ml="${q.ls}"]`);
+  if(r===q.ls){lb.classList.remove('sel');lb.classList.add('done');m.classList.add('done');q.done.add(r);q.ls=null;beep(true);
+   if(q.done.size===q.pairs.length){LS.sel=1;$('#chk').disabled=false;onCheck()}}
+  else{const p=q.pairs[q.ls];addWeak(p[0],p[1]);q.miss=true;[m,lb].forEach(x=>{x.classList.add('shake');setTimeout(()=>x.classList.remove('shake'),300)});beep(false)}
+ }});
+function grade(q){
+ if(q.t==='match')return{ok:true};
+ if(q.opts)return{ok:q.opts[LS.sel]===q.ans};
+ if(q.t==='build')return{ok:canon(LS.sel.map(i=>q.tiles[i]).join(' '))===canon(q.ans)};
+ const a=canon($('#ans').value),b=canon(q.ans);if(a===b)return{ok:true};
+ const tol=b.length>12?2:b.length>4?1:0;if(lev(a,b)<=tol)return{ok:true,typo:true};return{ok:false}}
+const PRAISE=['Betul!','Bagus!','Hebat!','Syabas!','Pandai!','Mantap!'];
+function onCheck(){
+ if(!LS)return;const q=LS.q[LS.i];
+ if(LS.answered){next();return}
+ const r=grade(q);LS.answered=true;beep(r.ok);
+ if(LS.mode==='lightning'){
+  const o=LO.querySelector(`.opt[data-i="${LS.sel}"]`);
+  if(r.ok){LS.ok++;o&&o.classList.add('right')}else{LS.wrong++;o&&o.classList.add('wrong');const ri=q.opts.indexOf(q.ans);const c=LO.querySelector(`.opt[data-i="${ri}"]`);c&&c.classList.add('right');addWeak(q.m,q.e)}
+  setTimeout(()=>{if(!LS||LS.mode!=='lightning')return;LS.q.push(LS.gen());LS.i++;renderQ()},r.ok?250:700);return}
+ if(q.opts){const o=LO.querySelector(`.opt[data-i="${LS.sel}"]`);o&&o.classList.add(r.ok?'right':'wrong')}
+ if(r.ok){LS.ok++;if(q.weak&&S.weak[q.m]&&LS.mode!=='lesson'){const w=S.weak[q.m];w.b++;w.due=Date.now()+[0,1,3,7,14][Math.min(4,w.b)]*864e5;if(w.b>=4){delete S.weak[q.m];toast(`Mastered: ${q.m}`)}}}
+ else{LS.wrong++;
+  if(q.m)addWeak(q.m,q.e);
+  if(LS.mode==='lesson'){loseHeart();if(!LS.re.has(LS.i)){LS.re.add(LS.q.length);LS.q.push(q.t==='match'?matchQ(LS.sk.V):Object.assign({},q))}}
+  else if(q.weak&&S.weak[q.m]){S.weak[q.m].b=0;S.weak[q.m].due=Date.now()}
+  if(LS.mode!=='lesson'&&!LS.re.has(LS.i)){LS.re.add(LS.q.length);LS.q.push(Object.assign({},q))}}
+ const lf=$('#lf');lf.className='lf '+(r.ok?'ok':'bad');
+ const full=q.m?`${esc(q.m)} = ${esc(q.e)}`:'';
+ lf.querySelector('.fbt').innerHTML=r.ok?`<b>${ic('check')} ${pick(PRAISE)}</b>${r.typo?`<span>Watch the spelling: <b style="display:inline;font-size:inherit">${esc(q.ans)}</b></span>`:`<span>${full}</span>`}`
+  :`<b>${ic('x')} Correct answer:</b><span style="font-weight:800">${esc(q.t==='fill'?q.m:q.ans)}</span><br><span class="small">${q.m&&q.ans!==q.e?esc(q.e):''}</span>`;
+ if(q.m&&!r.ok)setTimeout(()=>speak(q.t==='fill'?q.m:q.ans),200);
+ const c=$('#chk');c.disabled=false;c.textContent='Continue';c.focus();
+ const inp=$('#ans');if(inp)inp.disabled=true;
+ renderTop();save()}
+function next(){
+ if(LS.mode==='lesson'&&S.hearts<=0){outOfHearts(true);return}
+ LS.i++;if(LS.i>=LS.q.length){finish();return}renderQ()}
+function quitLesson(){
+ if(LS.mode==='lightning'||LS.i===0){closePlayer();return}
+ modal(`<h3>Quit this lesson?</h3><p class="muted">You will lose the progress from this lesson. Hearts already lost stay lost.</p><div class="row" style="margin-top:14px"><button class="btn" data-close autofocus>Keep learning</button><button class="btn alt" id="qyes">Quit</button></div>`);
+ $('#qyes').onclick=()=>{closeModal();closePlayer()}}
+function outOfHearts(mid){
+ regen();
+ modal(`<div style="text-align:center"><div class="burst" style="background:var(--bads);color:var(--heart)">${ic('heart',1)}</div><h3 style="margin-top:12px">Out of hearts</h3><p class="muted">${mid?'Your progress in this lesson is lost, but every word you missed went to your review queue.':'You need at least one heart to start a lesson.'} Next heart in ${nextHeartIn()}.</p></div>
+ <div style="display:grid;gap:10px;margin-top:14px"><button class="btn okb" id="oh1">${ic('target')} Practise to earn a heart</button><button class="btn gemb" id="oh2" ${S.gems<100?'disabled':''}>${ic('gem',1)} Refill all hearts for 100 gems</button><button class="btn alt" data-close>Wait</button></div>`);
+ if(mid&&LS){if(LS.tick)clearInterval(LS.tick);LS=null;LO.classList.remove('on');document.body.style.overflow='';render()}
+ $('#oh1').onclick=()=>{closeModal();startReview(true)};
+ $('#oh2').onclick=()=>{if(S.gems<100)return;S.gems-=100;S.hearts=5;save();closeModal();toast('Hearts refilled!')}}
+function finish(){
+ const m=LS.mode;let xp=0,gems=0,title='',sub='',extra='';
+ if(m==='lesson'){const perfect=LS.wrong===0;xp=10+5*(LS.L-1)+(perfect?5:0);gems=5+(perfect?5:0);
+  const before=lvl(LS.sk);if(LS.L>before)S.skills[LS.sk.id]={l:LS.L};S.lessons++;
+  title=perfect?'Sempurna! Perfect lesson':'Lesson complete!';
+  sub=LS.L>before?(LS.L===3?`Gold crown earned for "${LS.sk.t}"!`:`"${LS.sk.t}" is now Level ${LS.L}.`):`Replayed "${LS.sk.t}" Level ${LS.L}.`;
+  if(LS.L>before&&LS.L===1&&ALL[LS.sk.idx+1])extra=`Unlocked: ${ALL[LS.sk.idx+1].t}`}
+ else if(m==='lightning'){xp=LS.ok;gems=LS.ok>=15?5:0;const nb=LS.ok>S.best;if(nb)S.best=LS.ok;title=`${LS.ok} correct in 60 seconds`;sub=nb?'New personal best!':`Best: ${S.best}`}
+ else{xp=5+LS.ok;title=m==='heart'?'Heart earned!':'Review complete!';sub=`${Object.keys(S.weak).length} words left in your review queue.`;if(m==='heart')S.hearts=Math.min(5,S.hearts+1)}
+ S.gems+=gems;addXP(xp);
+ const acc=LS.ok+LS.wrong?Math.round(LS.ok/(LS.ok+LS.wrong)*100):100;save();
+ LO.innerHTML=`<div class="lb"><div class="done-screen"><div class="burst">${ic(m==='heart'?'heart':m==='lightning'?'bolt':'crown',1)}</div><h2>${esc(title)}</h2><p class="muted" style="font-weight:700">${esc(sub)}</p>${extra?`<p class="pill" style="font-size:15px">${ic('star',1)} ${esc(extra)}</p>`:''}
+ <div class="awards"><div class="aw" style="--c:var(--gold)"><small>XP</small><b>${ic('bolt',1)}+${xp}</b></div><div class="aw" style="--c:var(--ok)"><small>Accuracy</small><b>${acc}%</b></div><div class="aw" style="--c:var(--gem)"><small>Gems</small><b>${ic('gem',1)}+${gems}</b></div></div>
+ <button class="btn wide" id="fin">Continue</button></div></div>`;
+ const f=$('#fin');f.onclick=closePlayer;f.focus();if(LS.tick)clearInterval(LS.tick);LS={mode:'done'}}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if($('#modal').classList.contains('on')){closeModal();return}}
+ if(!LS||!LO.classList.contains('on')||$('#modal').classList.contains('on'))return;
+ if(LS.mode==='done'){if(e.key==='Enter'){e.preventDefault();closePlayer()}return}
+ const q=LS.q[LS.i];if(!q)return;
+ if(e.key==='Enter'){const c=$('#chk');if(c&&!c.disabled){e.preventDefault();onCheck()}return}
+ if(q.opts&&!LS.answered&&/^[1-4]$/.test(e.key)&&document.activeElement.id!=='ans'){const o=LO.querySelector(`.opt[data-i="${+e.key-1}"]`);o&&o.click()}});
+
+/* ---------- ROLEPLAY ---------- */
+let rpState=null;
+function renderRP(){
+ if(rpState)return renderChat();
+ $('#view').innerHTML=`<h2 class="sec">Roleplay</h2><p class="muted" style="margin-top:-6px">Real Singapore situations. Choose what to say; the other person reacts to your choice.</p>
+ <div class="rpgrid">${RP.map((r,i)=>{const d=S.rp[r.id];return `<button class="rpc" data-rp="${i}" style="--c:${r.c}"><span class="av">${ic(r.i)}</span><span><h3>${esc(r.t)}</h3><span class="muted small" style="display:block">${esc(r.w)} · ${esc(r.who)}</span><span style="display:block;margin-top:4px">${esc(r.d)}</span>${d?`<span class="pill" style="margin-top:8px">${ic('star',1)} Best ${d.best}%</span>`:''}</span></button>`}).join('')}</div>`;
+ $('#view').querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{const r=RP[+b.dataset.rp];rpState={r,node:'s',log:[],pts:0,max:0,en:false};rpState.log.push({k:'npc',m:r.n.s.m,e:r.n.s.e});renderChat();setTimeout(()=>speak(r.n.s.m),200)})}
+function renderChat(){
+ const st=rpState,r=st.r,nd=st.node==='end'?null:r.n[st.node];
+ let h=`<div class="row" style="margin-bottom:12px"><button class="btn alt" id="rpBack">${ic('x')} Exit</button><span style="margin-left:auto" class="row"><button class="btn alt" id="rpEn" aria-pressed="${st.en}">${ic('eye')} ${st.en?'Hide':'Show'} English</button></span></div>
+ <div class="scene" style="--c:${r.c}"><span class="av">${ic(r.i)}</span><div><b style="font-size:20px">${esc(r.who)}</b><div style="opacity:.9">${esc(r.w)}</div></div></div><div class="chat">`;
+ st.log.forEach(l=>{
+  if(l.k==='npc')h+=`<div class="msg npc"><button class="say" data-say="${esc(l.m)}" aria-label="Hear">${ic('speaker')}</button><div>${esc(l.m)}${st.en?`<small>${esc(l.e)}</small>`:''}</div></div>`;
+  else if(l.k==='me')h+=`<div class="msg me">${esc(l.m)}${st.en?`<small>${esc(l.e)}</small>`:''}</div>`;
+  else h+=`<div class="msg sys g${l.g}">${esc(l.m)}</div>`});
+ h+='</div>';
+ if(nd)h+=`<p class="muted small" style="font-weight:800">Your reply</p><div class="choices">${nd.o.map((o,i)=>`<button class="choice" data-o="${i}">${esc(o[0])}${st.en?`<small>${esc(o[1])}</small>`:''}</button>`).join('')}</div>`;
+ else{const pct=Math.round(st.pts/st.max*100);h+=`<div class="card" style="text-align:center"><div class="burst">${ic('star',1)}</div><h3 style="font-size:26px;margin-top:10px">Conversation complete</h3><p class="muted">Social score ${pct}%. ${pct===100?'Like a true local!':'Replay to find the most natural replies.'}</p><div class="row" style="justify-content:center"><button class="btn" id="rpAgain">${ic('refresh')} Replay</button><button class="btn alt" id="rpList">All scenarios</button></div></div>`}
+ $('#view').innerHTML=h;
+ $('#rpBack').onclick=()=>{rpState=null;renderRP()};
+ $('#rpEn').onclick=()=>{st.en=!st.en;renderChat()};
+ if($('#rpAgain'))$('#rpAgain').onclick=()=>{rpState={r,node:'s',log:[{k:'npc',m:r.n.s.m,e:r.n.s.e}],pts:0,max:0,en:st.en};renderChat()};
+ if($('#rpList'))$('#rpList').onclick=()=>{rpState=null;renderRP()};
+ $('#view').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
+  const o=nd.o[+b.dataset.o];const [m,e,to,fb,g]=o;st.log.push({k:'me',m,e});st.max+=2;st.pts+=g;beep(g>0);
+  if(fb||g===0)st.log.push({k:'sys',m:fb||'Hmm, try again.',g});
+  if(to==='end'){st.node='end';const pct=Math.round(st.pts/st.max*100);const prev=S.rp[r.id];const first=!prev;S.rp[r.id]={best:Math.max(pct,prev?prev.best:0)};addXP(first?20:10);S.gems+=first?10:2;save();toast(`+${first?20:10} XP, +${first?10:2} gems`)}
+  else{st.node=to;const n2=r.n[to];if(to!==Object.keys(r.n).find(k=>r.n[k]===nd)||g!==0){st.log.push({k:'npc',m:n2.m,e:n2.e});setTimeout(()=>speak(n2.m),150)}}
+  renderChat();const last=$('#view .chat').lastElementChild;last&&last.scrollIntoView({block:'center',behavior:'smooth'})})}
+
+/* ---------- KAMUS ---------- */
+let kTab='dict',kQ='',dQ='';
+function renderKamus(){
+ let h=`<h2 class="sec">Kamus</h2><div class="seg" role="tablist">${[['dict','Dictionary'],['gram','Grammar'],['budaya','Culture']].map(([k,l])=>`<button role="tab" aria-selected="${kTab===k}" class="${kTab===k?'on':''}" data-kt="${k}">${l}</button>`).join('')}</div><div id="kb"></div>`;
+ $('#view').innerHTML=h;
+ $('#view').querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>{kTab=b.dataset.kt;renderKamus()});
+ const kb=$('#kb');
+ if(kTab==='dict'){kb.innerHTML=`<input type="search" id="kq" placeholder="Search Malay or English, e.g. pedas, thank you" value="${esc(kQ)}" aria-label="Search the dictionary"><div class="muted small" id="kc" style="margin-top:6px"></div><div class="dict" id="kl"></div>`;
+  const draw=()=>{const q=norm(kQ);const rs=ALLV.filter(v=>!q||norm(v.m).includes(q)||norm(v.e).includes(q)).sort((a,b)=>q?((norm(b.m).startsWith(q))-(norm(a.m).startsWith(q))):0);
+   $('#kc').textContent=`${rs.length} of ${ALLV.length} entries`;
+   $('#kl').innerHTML=rs.slice(0,120).map(v=>`<div class="de"><button class="say" data-say="${esc(v.m)}" aria-label="Hear ${esc(v.m)}">${ic('speaker')}</button><div class="w"><b>${esc(v.m)}</b><div class="muted">${esc(v.e)}</div></div><span class="sk">${esc(v.sk.t)}</span></div>`).join('')||'<p class="muted">Tiada hasil (no results). Try the Grammar tab decoder for words with affixes.</p>'};
+  const i=$('#kq');i.oninput=()=>{kQ=i.value;draw()};draw()}
+ if(kTab==='gram'){kb.innerHTML=`<div class="card"><h3 style="font-size:20px">Word decoder</h3><p class="muted small" style="margin:4px 0 10px">Type a Malay word with prefixes or suffixes to see its root, e.g. <b>mengajar</b>, <b>berjalan</b>, <b>makanan</b>, <b>kebersihan</b>, <b>budak-budak</b>.</p><input type="text" id="dq" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. pelajaran" value="${esc(dQ)}" aria-label="Word to decode"><div class="dec" id="dr"></div></div>
+  <h3 style="margin:22px 0 6px;font-size:20px">Grammar in brief</h3>${GRAM.map(([t,d],i)=>`<details${i<2?' open':''}><summary>${esc(t)}</summary><p style="margin:8px 0 0">${esc(d)}</p></details>`).join('')}`;
+  const i=$('#dq');i.oninput=()=>{dQ=i.value;$('#dr').innerHTML=decodeHTML(dQ)};$('#dr').innerHTML=decodeHTML(dQ)}
+ if(kTab==='budaya'){const fs=ALL.flatMap(s=>s.f.map(f=>[...f,s.t]));
+  kb.innerHTML=PHR.map(c=>`<details><summary>${esc(c.t)}</summary><div class="note">${esc(c.n)}</div><div class="phr">${c.p.map(([m,e])=>`<div class="de"><button class="say" data-say="${esc(m)}" aria-label="Hear">${ic('speaker')}</button><div class="w"><b>${esc(m)}</b><div class="muted">${esc(e)}</div></div></div>`).join('')}</div></details>`).join('')+
+  `<details><summary>Formal vs spoken SG: all ${fs.length} pairs</summary><div class="scroll"><table class="stack"><thead><tr><th>Formal</th><th>Spoken SG</th><th>Meaning</th></tr></thead><tbody>${fs.map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td class="muted">${esc(r[2])}</td></tr>`).join('')}</tbody></table></div></details>`}}
+const PRE=[['meny','s','meN- : makes an active verb (doing something)'],['meng','k','meN- : makes an active verb'],['meng','','meN- : makes an active verb'],['mem','p','meN- : makes an active verb'],['mem','','meN- : makes an active verb'],['men','t','meN- : makes an active verb'],['men','','meN- : makes an active verb'],['me','','meN- : makes an active verb'],
+ ['ber','','ber- : intransitive verb, or having / wearing something'],['bel','','ber- (bel- before ajar) : intransitive verb'],['be','','ber- : intransitive verb'],['di','','di- : passive voice (is done)'],['ter','','ter- : accidental, or the most (superlative)'],
+ ['peny','s','peN- : the person or tool that does it'],['peng','k','peN- : the person or tool that does it'],['peng','','peN- : the person or tool that does it'],['pem','p','peN- : the person or tool that does it'],['pem','','peN- : the person or tool that does it'],['pen','t','peN- : the person or tool that does it'],['pen','','peN- : the person or tool that does it'],['pel','','pe- : the person who does it'],['pe','','pe- : the person who does it'],['per','','per- : makes it more, or causes it'],['ke','','ke- : with -an, an abstract noun or state'],['se','','se- : one, or the same as']];
+const SUF=[['kannya','-kan + -nya'],['annya','-an + -nya'],['kan','-kan : causes it, or does it for someone'],['nya','-nya : his / her / its, or "the"'],['an','-an : makes a noun (result, place or thing)'],['lah','-lah : emphasis particle'],['kah','-kah : question particle'],['i','-i : does it at or to something'],['','']];
+function decode(w){
+ w=norm(w).replace(/\s/g,'');if(!w)return null;
+ if(/^(\w+)-\1$/.test(w)){const r=w.split('-')[0];const inner=decode(r);return{parts:[{t:w,root:true}],root:r,mean:DICT[r]||(inner&&inner.mean),notes:['Reduplication: the word is doubled to show plural or variety ("many ...")'].concat(inner&&inner.notes||[]),found:!!(DICT[r]||(inner&&inner.found)),dup:true}}
+ const cands=[];
+ for(const [sf,sn] of SUF){if(sf&&!w.endsWith(sf))continue;const base=sf?w.slice(0,-sf.length):w;
+  for(const [pf,add,pn] of [['','','']].concat(PRE)){if(pf&&!base.startsWith(pf))continue;let root=add+base.slice(pf.length);if(root.length<2)continue;
+   const known=DICT[root]!==undefined;const score=(known?100:0)+pf.length+sf.length-(add?0.5:0);cands.push({pf,sf,root,add,pn,sn,known,score})}}
+ cands.sort((a,b)=>b.score-a.score);const c=cands[0];if(!c)return null;
+ const parts=[];if(c.pf)parts.push({t:c.pf+'-'});parts.push({t:c.root,root:true});if(c.sf)parts.push({t:'-'+c.sf});
+ const notes=[];if(c.pn)notes.push(c.pn+(c.add?` (the root's first letter "${c.add}" drops after this prefix)`:''));if(c.sn)notes.push(c.sn);
+ if(c.pf==='ke'&&c.sf==='an')notes.splice(0,notes.length,'ke-...-an : turns the root into an abstract noun or state (e.g. bersih > kebersihan, cleanliness)');
+ if(c.pf.startsWith('pe')&&c.sf==='an')notes.splice(0,notes.length,'peN-...-an / per-...-an : the process or result of the action (e.g. ajar > pelajaran, lesson)');
+ return{parts,root:c.root,mean:DICT[c.root],notes,found:c.known}}
+function decodeHTML(w){const d=decode(w);if(!d)return '<p class="muted">Results appear here.</p>';
+ return `<div class="morph">${d.parts.map(p=>`<span class="${p.root?'root':''}">${esc(p.t)}</span>`).join('<span style="background:none;padding:0">+</span>')}</div>
+ <p style="margin:4px 0"><b>Root:</b> ${esc(d.root)} ${d.found?`= <b>${esc(d.mean)}</b>`:'<span class="muted">(not in this dictionary yet: the split is a best guess)</span>'}</p>
+ ${d.notes.length?`<ul style="margin:6px 0;padding-left:20px">${d.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:'<p class="muted small">No affixes found: this looks like a root word.</p>'}`}
+
+/* ---------- PRACTICE ---------- */
+function renderPractice(){
+ regen();const now=Date.now();const ws=Object.entries(S.weak).sort((a,b)=>a[1].due-b[1].due);const due=ws.filter(w=>w[1].due<=now).length;
+ let h=`<h2 class="sec">Practice</h2><div class="pgrid">
+ <div class="pc" style="--c:var(--ok)"><span class="ico">${ic('refresh')}</span><h3>Smart review</h3><p class="muted">${ws.length?`${due} due now, ${ws.length} in your queue. Spaced repetition brings each word back after 1, 3, 7 and 14 days.`:'Words you miss in lessons land here. For now you will review words from skills you have finished.'}</p><button class="btn okb" id="pRev">Start review</button></div>
+ <div class="pc" style="--c:var(--gold)"><span class="ico">${ic('timer')}</span><h3>Lightning round</h3><p class="muted">60 seconds, as many as you can. No hearts lost. Best: <b>${S.best}</b>.</p><button class="btn goldb" id="pLit">${ic('bolt',1)} Go</button></div>
+ <div class="pc" style="--c:var(--heart)"><span class="ico">${ic('heart',1)}</span><h3>Heart recovery</h3><p class="muted">${S.hearts<5?`${S.hearts}/5 hearts. Next free heart in ${nextHeartIn()}. Practise 5 words to earn one now.`:'Your hearts are full. One heart refills every 30 minutes.'}</p><button class="btn" id="pHeart" ${S.hearts>=5?'disabled':''}>Earn a heart</button></div>
+ </div>
+ <h3 style="font-size:20px;margin:24px 0 8px">Shop</h3><div class="pgrid">
+ <div class="pc" style="--c:var(--gem)"><span class="ico">${ic('snow')}</span><h3>Streak freeze</h3><p class="muted">Protects your streak for one missed day. You have ${S.freezes}/2.</p><button class="btn gemb" id="pFrz" ${S.gems<150||S.freezes>=2?'disabled':''}>${ic('gem',1)} 150</button></div>
+ <div class="pc" style="--c:var(--heart)"><span class="ico">${ic('heart',1)}</span><h3>Heart refill</h3><p class="muted">Restore all 5 hearts instantly.</p><button class="btn gemb" id="pRef" ${S.gems<100||S.hearts>=5?'disabled':''}>${ic('gem',1)} 100</button></div>
+ </div>
+ <h3 style="font-size:20px;margin:24px 0 4px">Weak words</h3><p class="muted small" style="margin:0 0 6px">Dots show progress through the 4 review steps. Four in a row marks a word mastered.</p>`;
+ h+=ws.length?ws.slice(0,40).map(([m,w])=>`<div class="wk"><button class="say" data-say="${esc(m)}" aria-label="Hear">${ic('speaker')}</button><div class="w"><b>${esc(m)}</b><div class="muted small">${esc(w.e)}</div></div><span class="muted small">${w.due<=now?'Due':'in '+Math.ceil((w.due-now)/864e5)+'d'}</span><span class="dots">${[0,1,2,3].map(i=>`<i class="${i<w.b?'on':''}"></i>`).join('')}</span></div>`).join(''):'<p class="muted">Nothing here yet. Bagus!</p>';
+ $('#view').innerHTML=h;
+ $('#pRev').onclick=()=>startReview(false);$('#pLit').onclick=startLightning;$('#pHeart').onclick=()=>startReview(true);
+ $('#pFrz').onclick=()=>{if(S.gems<150||S.freezes>=2)return;S.gems-=150;S.freezes++;save();toast('Streak freeze equipped');renderPractice()};
+ $('#pRef').onclick=()=>{if(S.gems<100)return;S.gems-=100;S.hearts=5;save();toast('Hearts refilled!');renderPractice()}}
+
+/* ---------- SETTINGS ---------- */
+function settings(){
+ modal(`<h3>Settings</h3>
+ <div class="switch"><label for="sg"><b>Daily goal</b><div class="muted small">XP to earn each day</div></label><select id="sg">${[[10,'Casual'],[20,'Regular'],[30,'Serious'],[50,'Intense']].map(([v,l])=>`<option value="${v}" ${S.goal===v?'selected':''}>${l} · ${v} XP</option>`).join('')}</select></div>
+ <div class="switch"><label for="ss"><b>Sound effects</b></label><select id="ss"><option value="1" ${S.sound?'selected':''}>On</option><option value="0" ${S.sound?'':'selected'}>Off</option></select></div>
+ <div class="switch"><label for="sr"><b>Speech speed</b><div class="muted small">${cloud.tts?'Claude voice':'Browser voice (Malay if installed)'}</div></label><select id="sr">${[[.7,'Slow'],[.9,'Normal'],[1.1,'Fast']].map(([v,l])=>`<option value="${v}" ${Math.abs(S.rate-v)<.05?'selected':''}>${l}</option>`).join('')}</select></div>
+ <div class="switch"><span><b>Saving</b><div class="muted small">${cloud.ref?'Saved on this device and synced to your account.':'Saved automatically on this device. Export a backup to move devices.'}</div></span><span class="pill">${ic('check')} Auto</span></div>
+ <h4 style="margin:16px 0 8px">Backup</h4>
+ <div class="row"><button class="btn alt" id="sExp">${ic('download')} Export JSON</button><button class="btn alt" id="sCopy">${ic('copy')} Copy backup</button><button class="btn alt" id="sImp">${ic('upload')} Import file</button></div>
+ <details><summary>Paste a backup instead</summary><textarea id="sPaste" rows="4" placeholder="Paste backup JSON here" style="margin-top:8px"></textarea><button class="btn alt" id="sPasteGo" style="margin-top:8px">Restore from text</button></details>
+ <h4 style="margin:16px 0 8px">Danger zone</h4><button class="btn alt" id="sReset" style="color:var(--bad)">${ic('trash')} Reset all progress</button>
+ <p class="muted small" style="margin-top:16px">Lessons ${S.lessons} · Skills started ${Object.keys(S.skills).length}/${ALL.length} · Last saved ${S.updated?new Date(S.updated).toLocaleString():'never'}</p>`);
+ $('#sg').onchange=e=>{S.goal=+e.target.value;save()};
+ $('#ss').onchange=e=>{S.sound=e.target.value==='1';save()};
+ $('#sr').onchange=e=>{S.rate=+e.target.value;save();speak('Selamat datang')};
+ const json=()=>JSON.stringify({app:'KakiMelayu',exported:new Date().toISOString(),state:S},null,1);
+ $('#sExp').onclick=async()=>{const name=`kakimelayu-backup-${today()}.json`;
+  if(cloud.dl){try{await cloud.dl.save({filename:name,data:json()});toast('Backup saved');return}catch(e){toast('Download was declined. Use Copy backup instead.');return}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json()],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Backup downloaded')}catch(e){toast('Download blocked here. Use Copy backup.')}};
+ $('#sCopy').onclick=async()=>{try{await navigator.clipboard.writeText(json());toast('Backup copied to clipboard')}catch(e){$('#sPaste').value=json();$('#sPaste').closest('details').open=true;toast('Copy blocked: select the text below and copy it')}};
+ $('#sImp').onclick=()=>$('#importFile').click();
+ $('#sPasteGo').onclick=()=>importText($('#sPaste').value);
+ $('#sReset').onclick=()=>modal(`<h3>Reset everything?</h3><p class="muted">This deletes your XP, streak, crowns and review queue${cloud.ref?' on this device and in your account':''}. Export a backup first if you might want it back.</p><div class="row" style="margin-top:14px"><button class="btn alt" data-close autofocus>Cancel</button><button class="btn" id="rYes" style="background:var(--bad)">${ic('trash')} Reset</button></div>`)||($('#rYes').onclick=()=>{S=DEF();save();closeModal();boot(true);toast('Progress reset. Selamat datang!')})}
+function importText(txt){try{const o=JSON.parse(txt);const st=o&&o.state?o.state:o;if(!st||typeof st!=='object'||!('xp' in st)||!('skills' in st))throw 0;
+ S=migrate(st);save();closeModal();boot(true);toast('Backup restored')}catch(e){toast('That does not look like a KakiMelayu backup')}}
+$('#importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importText(r.result);r.readAsText(f);e.target.value=''};
+$('#sSet').onclick=settings;
+$('#sHeart').onclick=()=>{location.hash='practice'};
+$('#sGem').onclick=()=>{location.hash='practice'};
+$('#sStreak').onclick=()=>modal(`<div style="text-align:center"><div class="burst" style="color:var(--fire)">${ic('flame',1)}</div><h3 style="margin-top:10px">${S.streak}-day streak</h3><p class="muted">${S.lastDay===today()?'You have practised today. Jumpa esok!':'Finish any lesson, review or roleplay today to keep it going.'}</p><p><span class="pill">${ic('snow')} ${S.freezes}/2 streak freezes</span></p><button class="btn gemb" id="zBuy" ${S.gems<150||S.freezes>=2?'disabled':''}>${ic('gem',1)} Buy a freeze for 150</button></div>`)||($('#zBuy').onclick=()=>{S.gems-=150;S.freezes++;save();closeModal();toast('Streak freeze equipped')});
+$('#sXp').onclick=()=>modal(`<h3>${S.xp} XP</h3><p class="muted">Today: ${S.daily.d===today()?S.daily.xp:0} / ${S.goal} XP. Lessons give 10 to 20 XP, roleplays 10 to 20, reviews and lightning rounds more as you go.</p>`);
+$('#sSync').onclick=()=>modal(`<h3>Saving</h3><p>${esc($('#sSync').title)}.</p><p class="muted">Every answer is saved the moment you give it. ${cloud.ref?'Your progress also syncs privately to your account, so it follows you to other devices.':'Cloud sync turns on automatically when this app runs where an account is available. Until then, use Settings, Export JSON to keep a backup.'}</p><button class="btn alt" id="toSet">${ic('sliders')} Open settings</button>`)||($('#toSet').onclick=settings);
+
+/* ---------- boot ---------- */
+function boot(rerender){regen();dayRoll();checkStreak();renderTop();if(rerender)render();saveLocal()}
+boot(false);
+window.addEventListener('hashchange',route);route();
+setSync(localOK?'local':'err');
+setInterval(()=>{if(regen()){save()}else renderTop()},60000);
+if('speechSynthesis' in window)try{speechSynthesis.getVoices()}catch(e){}
+initCloud();
+}
+</script>
+</body>
+</html>
